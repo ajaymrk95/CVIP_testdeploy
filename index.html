@@ -334,29 +334,34 @@
             border: 1.5px solid rgba(76, 201, 240, 0.6);
             box-shadow: 0 8px 22px rgba(0, 23, 31, 0.18);
             max-width: 100%;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
 
-        /* CSS Grid overlap prevents page height jumping across panels */
+        /* Stage: inactive slides out of flow (no blank vertical stack), active slide sizes naturally */
         .showcase-stage {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
+            position: relative;
+            min-height: 455px;
+            display: flex;
             align-items: center;
         }
 
         .showcase-slide {
-            grid-area: 1 / 1;
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             opacity: 0;
             visibility: hidden;
             transform: translateY(8px);
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
             pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
         }
 
         .showcase-slide.active {
+            position: relative;
+            top: auto;
+            left: auto;
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
@@ -370,6 +375,7 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
+            min-width: 0;
             transition: transform 0.3s ease;
         }
 
@@ -600,6 +606,11 @@
         @media (max-width: 991.98px) {
             .showcase-inner {
                 padding: 1.75rem 1.25rem 1rem;
+            }
+
+            .showcase-stage {
+                min-height: 0;
+                display: block;
             }
 
             .panel-staggered-5 {
