@@ -138,7 +138,7 @@
             display: flex;
             gap: 2rem;
             white-space: nowrap;
-            animation: marquee 30s linear infinite;
+            animation: marquee 40s linear infinite;
         }
 
         .marquee-wrapper:hover .marquee-content {
@@ -1045,6 +1045,54 @@
             height: auto;
             margin: auto;
         }
+
+        /* Keynote panel 6: staggered layout, responsive */
+        .keynote-stagger {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .keynote-stagger .ks-item {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .keynote-stagger .ks-a { grid-column: 1; grid-row: 1; }
+        .keynote-stagger .ks-b { grid-column: 1; grid-row: 2; }
+        .keynote-stagger .ks-c { grid-column: 2; grid-row: 1 / span 2; }
+        .keynote-stagger .ks-d { grid-column: 3; grid-row: 1; }
+        .keynote-stagger .ks-e { grid-column: 3; grid-row: 2; }
+
+        /* Tablet: 2 columns, last speaker centered */
+        @media (max-width: 991.98px) {
+            .keynote-stagger {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .keynote-stagger .ks-item {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            .keynote-stagger .ks-e {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* Mobile: single column */
+        @media (max-width: 575.98px) {
+            .keynote-stagger {
+                grid-template-columns: 1fr;
+            }
+
+            .keynote-stagger .ks-e {
+                grid-column: auto;
+            }
+        }
     </style>
 </head>
 
@@ -1154,8 +1202,8 @@
 
     <div class="marquee-wrapper">
         <div class="marquee-content fw-bold text-uppercase small px-3">
-            <span>Tentative presentation Schedule is published: <a href="https://docs.google.com/spreadsheets/d/1W7VzFOVwOyadQ1FLGnCZvSUV57pEG2tb/edit?usp=sharing&ouid=109985862335827127073&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Non author registration is extended till 20th November 2026 &bull; CVIP 2027 bidding is open. Interested institutions kindly fill the google form: <a href="https://forms.gle/PgnrY8wF1Z3R8qDz7" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Conference Dates: Dec 9-12, 2026 &bull; Jointly Organized by NIT Calicut and NTNU Norway</span>
-            <span>Tentative presentation Schedule is published: <a href="https://docs.google.com/spreadsheets/d/1W7VzFOVwOyadQ1FLGnCZvSUV57pEG2tb/edit?usp=sharing&ouid=109985862335827127073&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Non author registration is extended till 20th November 2026 &bull; CVIP 2027 bidding is open. Interested institutions kindly qfill the google form: <a href="https://forms.gle/PgnrY8wF1Z3R8qDz7" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Conference Dates: Dec 9-12, 2026 &bull; Jointly Organized by NIT Calicut and NTNU Norway</span>
+            <span>Tentative presentation Schedule is published: <a href="https://docs.google.com/spreadsheets/d/1W7VzFOVwOyadQ1FLGnCZvSUV57pEG2tb/edit?usp=sharing&ouid=109985862335827127073&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Non author registration is extended till 20th November 2026 &bull; <a href="https://forms.gle/Q2kLzs5PUrbCRUwS6" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Register for Tutorial / Workshop (on 9th December 2026)</a> &bull; CVIP 2027 bidding is open. Interested institutions kindly fill the google form: <a href="https://forms.gle/PgnrY8wF1Z3R8qDz7" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Conference Dates: Dec 9-12, 2026 &bull; Jointly Organized by NIT Calicut and NTNU Norway</span>
+            <span>Tentative presentation Schedule is published: <a href="https://docs.google.com/spreadsheets/d/1W7VzFOVwOyadQ1FLGnCZvSUV57pEG2tb/edit?usp=sharing&ouid=109985862335827127073&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Non author registration is extended till 20th November 2026 &bull; <a href="https://forms.gle/Q2kLzs5PUrbCRUwS6" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Register for Tutorial / Workshop (on 9th December 2026)</a> &bull; CVIP 2027 bidding is open. Interested institutions kindly fill the google form: <a href="https://forms.gle/PgnrY8wF1Z3R8qDz7" target="_blank" rel="noopener noreferrer" style="color: #4CC9F0; text-decoration: underline;">Link</a> &bull; Conference Dates: Dec 9-12, 2026 &bull; Jointly Organized by NIT Calicut and NTNU Norway</span>
         </div>
     </div>
 
@@ -1174,9 +1222,15 @@
             <p class="reveal-text fs-5 fw-bold mb-5" style="color: #4CC9F0;">NIT Calicut, India | Jointly Organized by:
                 NIT Calicut and NTNU Norway</p>
             <div class="reveal-text d-flex flex-wrap justify-content-center gap-3">
-                <a href="cfp.html"
+                <a href="keynotes.html"
                     class="btn btn-primary btn-lg border-0 px-5 py-3 fw-bold text-uppercase small tracking-wider shadow-lg"
-                    style="background-color: var(--brand-accent);">Call for Papers</a>
+                    style="background-color: var(--brand-accent);">Keynotes</a>
+                     <a href="tutorials.html"
+                    class="btn btn-primary btn-lg border-0 px-5 py-3 fw-bold text-uppercase small tracking-wider shadow-lg"
+                    style="background-color: var(--brand-accent);">Tutorials</a>
+                     <a href="https://forms.gle/Q2kLzs5PUrbCRUwS6"
+                    class="btn btn-primary btn-lg border-0 px-5 py-3 fw-bold text-uppercase small tracking-wider shadow-lg"
+                    style="background-color: var(--brand-accent);">Register for Tutorials/Workshop</a>
                 <a href="venue.html"
                     class="btn btn-outline-light btn-lg px-5 py-3 fw-bold text-uppercase small tracking-wider">Conference
                     Venue</a>
@@ -1306,8 +1360,8 @@
                         <div class="text-center mb-3 mb-md-4">
                             <span class="showcase-header-pill">Meet Our Distinguished General Chairs</span>
                         </div>
-                        <div class="row g-2 g-sm-3 g-md-4 justify-content-center">
-                            <div class="col-6 col-lg-5">
+                        <div class="row g-4 justify-content-center mb-3">
+                            <div class="col-12 col-sm-6 col-lg-4">
                                 <div class="speaker-unit">
                                     <div class="speaker-photo-box">
                                         <img src="assets/images/rajagopalan-an.jpg" alt="A. N. Rajagopalan">
@@ -1324,7 +1378,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
+                            <div class="col-12 col-sm-6 col-lg-4">
                                 <div class="speaker-unit">
                                     <div class="speaker-photo-box">
                                         <img src="assets/images/AVBabu.png" alt="A. V. Babu">
@@ -1341,7 +1395,26 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
+                            <div class="col-12 col-sm-6 col-lg-4">
+                                <div class="speaker-unit">
+                                    <div class="speaker-photo-box">
+                                        <img src="assets/images/ChristopheCharrier.jpg" alt="Christophe Charrier">
+                                    </div>
+                                    <div class="speaker-plate-outer">
+                                        <div class="speaker-plate">
+                                            <div class="speaker-plate-inner">
+                                                <div class="speaker-plate-text">
+                                                    <h3 class="speaker-name">Christophe Charrier</h3>
+                                                    <p class="speaker-affil">Universit&eacute; de Caen Normandie</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-12 col-sm-6 col-lg-5">
                                 <div class="speaker-unit">
                                     <div class="speaker-photo-box">
                                         <img src="assets/images/Prasad.jpg" alt="Prasad Krishna">
@@ -1455,82 +1528,93 @@
                         </div>
                     </div>
 
-                    <!-- PANEL 6: KEYNOTE SPEAKERS SET 2 (STAGGERED 2-1-2 ON DESKTOP, 2+2+1 ON TABLET/MOBILE) -->
+                    <!-- PANEL 6: KEYNOTE SPEAKERS SET 2 (STAGGERED 2-1-2 LAYOUT MATCHING SLIDE) -->
                     <div class="showcase-slide" data-slide="5">
                         <div class="text-center mb-3 mb-md-4">
                             <span class="showcase-header-pill">Meet Our Distinguished Keynote Speakers</span>
                         </div>
-                        <div class="panel-staggered-5">
-                            <div class="speaker-unit">
-                                <div class="speaker-photo-box">
-                                    <img src="assets/images/JayaBindra.jpg" alt="Jaya Bindra">
+                        <div class="row g-4 align-items-center justify-content-center">
+                            <!-- Left Column: Jaya Bindra & Fahad Shahbaz Khan -->
+                            <div class="col-12 col-md-6 col-lg-4 d-flex flex-column gap-4">
+                                <div class="speaker-unit">
+                                    <div class="speaker-photo-box">
+                                        <img src="assets/images/JayaBindra.jpg" alt="Jaya Bindra">
+                                    </div>
+                                    <div class="speaker-plate-outer">
+                                        <div class="speaker-plate">
+                                            <div class="speaker-plate-inner">
+                                                <div class="speaker-plate-text">
+                                                    <h3 class="speaker-name">Jaya Bindra</h3>
+                                                    <p class="speaker-affil">Infineon Technologies</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="speaker-plate-outer">
-                                    <div class="speaker-plate">
-                                        <div class="speaker-plate-inner">
-                                            <div class="speaker-plate-text">
-                                                <h3 class="speaker-name">Jaya Bindra</h3>
-                                                <p class="speaker-affil">Infineon Technologies</p>
+                                <div class="speaker-unit">
+                                    <div class="speaker-photo-box">
+                                        <img src="assets/images/FahadShahbazKhan.jpg" alt="Fahad Shahbaz Khan">
+                                    </div>
+                                    <div class="speaker-plate-outer">
+                                        <div class="speaker-plate">
+                                            <div class="speaker-plate-inner">
+                                                <div class="speaker-plate-text">
+                                                    <h3 class="speaker-name">Fahad Shahbaz Khan</h3>
+                                                    <p class="speaker-affil">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), UAE</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="speaker-unit">
-                                <div class="speaker-photo-box">
-                                    <img src="assets/images/ShreeKNayar.jpg" alt="Shree K. Nayar">
-                                </div>
-                                <div class="speaker-plate-outer">
-                                    <div class="speaker-plate">
-                                        <div class="speaker-plate-inner">
-                                            <div class="speaker-plate-text">
-                                                <h3 class="speaker-name">Shree K. Nayar</h3>
-                                                <p class="speaker-affil">Columbia University, USA</p>
+
+                            <!-- Center Column: P P Anilkumar -->
+                            <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+                                <div class="speaker-unit">
+                                    <div class="speaker-photo-box">
+                                        <img src="assets/images/PPAnilKumar.png" alt="P. P. Anil Kumar">
+                                    </div>
+                                    <div class="speaker-plate-outer">
+                                        <div class="speaker-plate">
+                                            <div class="speaker-plate-inner">
+                                                <div class="speaker-plate-text">
+                                                    <h3 class="speaker-name">P. P. Anil Kumar</h3>
+                                                    <p class="speaker-affil">NIT Calicut</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="speaker-unit">
-                                <div class="speaker-photo-box">
-                                    <img src="assets/images/PPAnilKumar.png" alt="P. P. Anil Kumar">
-                                </div>
-                                <div class="speaker-plate-outer">
-                                    <div class="speaker-plate">
-                                        <div class="speaker-plate-inner">
-                                            <div class="speaker-plate-text">
-                                                <h3 class="speaker-name">P. P. Anil Kumar</h3>
-                                                <p class="speaker-affil">NIT Calicut</p>
+
+                            <!-- Right Column: Shree K. Nayar & R. Venkatesh Babu -->
+                            <div class="col-12 col-md-12 col-lg-4 d-flex flex-column flex-md-row flex-lg-column justify-content-center gap-4">
+                                <div class="speaker-unit">
+                                    <div class="speaker-photo-box">
+                                        <img src="assets/images/ShreeKNayar.jpg" alt="Shree K. Nayar">
+                                    </div>
+                                    <div class="speaker-plate-outer">
+                                        <div class="speaker-plate">
+                                            <div class="speaker-plate-inner">
+                                                <div class="speaker-plate-text">
+                                                    <h3 class="speaker-name">Shree K. Nayar</h3>
+                                                    <p class="speaker-affil">Columbia University, USA</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="speaker-unit">
-                                <div class="speaker-photo-box">
-                                    <img src="assets/images/FahadShahbazKhan.jpg" alt="Fahad Shahbaz Khan">
-                                </div>
-                                <div class="speaker-plate-outer">
-                                    <div class="speaker-plate">
-                                        <div class="speaker-plate-inner">
-                                            <div class="speaker-plate-text">
-                                                <h3 class="speaker-name">Fahad Shahbaz Khan</h3>
-                                                <p class="speaker-affil">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), UAE</p>
-                                            </div>
-                                        </div>
+                                <div class="speaker-unit">
+                                    <div class="speaker-photo-box">
+                                        <img src="assets/images/VenkateshBabu.jpg" alt="R. Venkatesh Babu">
                                     </div>
-                                </div>
-                            </div>
-                            <div class="speaker-unit">
-                                <div class="speaker-photo-box">
-                                    <img src="assets/images/VenkateshBabu.jpg" alt="R. Venkatesh Babu">
-                                </div>
-                                <div class="speaker-plate-outer">
-                                    <div class="speaker-plate">
-                                        <div class="speaker-plate-inner">
-                                            <div class="speaker-plate-text">
-                                                <h3 class="speaker-name">R. Venkatesh Babu</h3>
-                                                <p class="speaker-affil">Indian Institute of Science (IISc), Bengaluru, India</p>
+                                    <div class="speaker-plate-outer">
+                                        <div class="speaker-plate">
+                                            <div class="speaker-plate-inner">
+                                                <div class="speaker-plate-text">
+                                                    <h3 class="speaker-name">R. Venkatesh Babu</h3>
+                                                    <p class="speaker-affil">Indian Institute of Science (IISc), Bengaluru, India</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1744,94 +1828,6 @@
         </div>
     </section>
 
-    <section class="section-padding bg-white">
-        <div class="container">
-            <h4 class="reveal-text text-center display-5 fw-bold font-inter mb-5 position-relative pb-4">
-                Important Dates
-                <span class="position-absolute bottom-0 start-50 translate-middle-x rounded-pill"
-                    style="width: 80px; height: 6px; background-color: var(--brand-accent);"></span>
-            </h4>
-            <div class="col-lg-10 mx-auto important-dates-card reveal-text">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0 align-middle">
-                        <thead style="background-color: var(--brand-blue); color: white;">
-                            <tr>
-                                <th class="p-4 fw-bold fs-4">Event</th>
-                                <th class="p-4 fw-bold text-uppercase fs-3 ">Date</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y">
-                            <tr style="background-color: rgba(239, 246, 255, 0.5);">
-                                <td class="p-4 fw-bold fs-5 text-dark">Conference Dates</td>
-                                <td class="p-4 fw-bold fs-5" style="color: var(--brand-accent);">December 9-12, 2026
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5 ">Paper Submission Opens (Round 1)</td>
-                                <td class="p-4 fs-5">26 January 2026</td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Paper Submission Deadline (Round 1)</td>
-                                <td class="p-4 fs-5">
-                                    <s class="text-muted">15 April 2026</s>
-                                    <br>
-                                    <span class="fw-bold text-danger">Extended to 30 April 2026</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Acceptance Notification (Round 1)</td>
-                                <td class="p-4 fs-5">
-                                    <s class="text-muted">15 June 2026</s>
-                                    <br>
-                                    <span class="fw-bold text-danger">Extended to 30 June 2026</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Camera Ready Submission (Round 1)</td>
-                                <td class="p-4 fs-5">
-                                    <s class="text-muted">30 July 2026</s>
-                                    <br>
-                                    <span class="fw-bold text-danger">Extended to 20 October 2026</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Paper Submission Deadline (Round 2)</td>
-                                <td class="p-4 fs-5">
-                                    <s class="text-muted">31 July 2026</s>
-                                    <br>
-                                    <span class="fw-bold text-danger">Extended to 16 August 2026</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Acceptance Notification (Round 2)</td>
-                                 <td class="p-4 fs-5">
-                                    <s class="text-muted">30 September 2026</s>
-                                    <br>
-                                    <span class="fw-bold text-danger">Extended to 5 October 2026</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Camera Ready Submission (Round 2)</td>
-                                <td class="p-4 fs-5">
-                                    <s class="text-muted">15 October 2026</s>
-                                    <br>
-                                    <span class="fw-bold text-danger">Extended to 20 October 2026</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 fw-medium fs-5">Early Bird Registration Deadline</td>
-                                <td class="p-4 fs-5 fw-bold" style="color: var(--brand-accent);">31 October 2026</td>
-                            </tr>
-                            <tr style="background-color: rgba(239, 246, 255, 0.5);">
-                                <td class="p-4 fw-bold fs-5 text-dark">Late Registration Deadline</td>
-                                <td class="p-4 fs-5 fw-bold" style="color: var(--brand-accent);">10 November 2026</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <section class="section-padding" style="background-color: #eef2f5;">
         <div class="container text-center">
