@@ -251,42 +251,42 @@
             transform: scale(1.10);
         }
 
-        /* --- DISTINGUISHED SHOWCASE (CONSISTENT WEBSITE FONTS, STRAIGHT PLATES & FULL RESPONSIVENESS) --- */
-        .showcase-section {
+        /* --- WIDESCREEN LED WALL SHOWCASE (TALLER PROPORTIONS & SEAMLESS RESPONSIVENESS) --- */
+        #distinguishedShowcase.showcase-section {
             background: var(--slate-50);
-            padding: 3rem 1rem 3.5rem;
+            padding: 2.75rem 1rem 3.25rem;
         }
 
-        .showcase-board {
+        #distinguishedShowcase .showcase-board {
             max-width: 1220px;
             margin: 0 auto;
-            border-radius: 20px;
+            border-radius: 22px;
             position: relative;
             overflow: hidden;
             background:
                 radial-gradient(circle at 6% 18%, rgba(76, 201, 240, 0.24) 0%, rgba(0, 126, 167, 0.08) 30%, transparent 55%),
                 radial-gradient(circle at 95% 14%, rgba(0, 126, 167, 0.18) 0%, rgba(0, 52, 89, 0.06) 30%, transparent 55%),
                 radial-gradient(circle at 50% 48%, #ffffff 0%, #f8fafc 66%, #eef4f8 100%);
-            box-shadow: 0 20px 50px rgba(0, 23, 31, 0.10);
+            box-shadow: 0 20px 50px rgba(0, 23, 31, 0.11);
             border: 1px solid var(--slate-200);
         }
 
-        .showcase-decor-net {
+        #distinguishedShowcase .showcase-decor-net {
             position: absolute;
             top: 0;
             left: 0;
-            width: 300px;
-            height: 250px;
+            width: 310px;
+            height: 260px;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.45;
+            opacity: 0.42;
         }
 
-        .showcase-decor-pixels-left,
-        .showcase-decor-pixels-right {
+        #distinguishedShowcase .showcase-decor-pixels-left,
+        #distinguishedShowcase .showcase-decor-pixels-right {
             position: absolute;
-            width: 120px;
-            height: 160px;
+            width: 125px;
+            height: 175px;
             pointer-events: none;
             z-index: 0;
             opacity: 0.2;
@@ -296,16 +296,16 @@
             background-size: 18px 18px;
         }
 
-        .showcase-decor-pixels-left {
+        #distinguishedShowcase .showcase-decor-pixels-left {
             left: 10px;
-            bottom: 85px;
+            bottom: 88px;
             mask-image: radial-gradient(circle at left center, black 25%, transparent 78%);
             -webkit-mask-image: radial-gradient(circle at left center, black 25%, transparent 78%);
         }
 
-        .showcase-decor-pixels-right {
+        #distinguishedShowcase .showcase-decor-pixels-right {
             right: 10px;
-            bottom: 85px;
+            bottom: 88px;
             background-image:
                 linear-gradient(90deg, rgba(0, 52, 89, 0.32) 55%, transparent 55%),
                 linear-gradient(rgba(0, 52, 89, 0.32) 55%, transparent 55%);
@@ -313,52 +313,62 @@
             -webkit-mask-image: radial-gradient(circle at right center, black 25%, transparent 78%);
         }
 
-        .showcase-inner {
+        #distinguishedShowcase .showcase-inner {
             position: relative;
             z-index: 2;
-            padding: 2rem 2rem 1.25rem;
+            padding: 2.35rem 2.2rem 1.4rem;
         }
 
-        .showcase-header-pill {
+        #distinguishedShowcase .showcase-header-wrap {
+            text-align: center;
+            margin-bottom: 1.85rem;
+            line-height: 1.2;
+        }
+
+        #distinguishedShowcase .showcase-header-pill {
             display: inline-block;
             background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-blue) 100%);
             color: #ffffff;
-            padding: 0.72rem 2.2rem;
+            padding: 0.72rem 2.4rem;
             border-radius: 999px;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'DM Sans', 'Inter', sans-serif;
             font-weight: 700;
-            font-size: clamp(0.8rem, 1.8vw, 1.06rem);
-            letter-spacing: 0.05em;
-            line-height: 1.35;
+            font-size: clamp(0.84rem, 1.65vw, 1.08rem);
+            letter-spacing: 0.06em;
+            line-height: 1.3 !important;
             text-transform: uppercase;
-            border: 1.5px solid rgba(76, 201, 240, 0.6);
-            box-shadow: 0 8px 22px rgba(0, 23, 31, 0.18);
+            border: 1.5px solid rgba(76, 201, 240, 0.58);
+            box-shadow: 0 8px 22px rgba(0, 23, 31, 0.16);
             max-width: 100%;
             white-space: normal;
             overflow-wrap: anywhere;
         }
 
-        /* Stage: inactive slides out of flow (no blank vertical stack), active slide sizes naturally */
-        .showcase-stage {
+        /* Taller widescreen stage with vertical centering & smooth height sync */
+        #distinguishedShowcase .showcase-stage {
             position: relative;
-            min-height: 455px;
+            min-height: 440px;
             display: flex;
             align-items: center;
+            transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .showcase-slide {
+        #distinguishedShowcase .showcase-slide {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             opacity: 0;
             visibility: hidden;
             transform: translateY(8px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
             pointer-events: none;
         }
 
-        .showcase-slide.active {
+        #distinguishedShowcase .showcase-slide.active {
             position: relative;
             top: auto;
             left: auto;
@@ -369,28 +379,52 @@
             z-index: 2;
         }
 
-        /* Speaker Unit: Portrait tucked cleanly above straight, aligned Name Box */
-        .speaker-unit {
+        /* Responsive LED Grids */
+        #distinguishedShowcase .led-single {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        #distinguishedShowcase .led-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 1rem;
+            padding: 0.35rem 0;
+        }
+
+        #distinguishedShowcase .led-grid.cols-4 > .speaker-unit {
+            width: calc(25% - 0.8rem);
+        }
+
+        #distinguishedShowcase .led-grid.cols-5 > .speaker-unit {
+            width: calc(20% - 0.85rem);
+        }
+
+        /* Speaker Unit: Taller Portrait + Straight Equal-Height Name Box */
+        #distinguishedShowcase .speaker-unit {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 100%;
             min-width: 0;
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease;
         }
 
-        .speaker-unit:hover {
+        #distinguishedShowcase .speaker-unit:hover {
             transform: translateY(-4px);
         }
 
-        .speaker-photo-box {
-            width: 128px;
-            height: 138px;
+        #distinguishedShowcase .speaker-photo-box {
+            width: 148px;
+            height: 170px;
             border-radius: 16px 16px 0 0;
             overflow: hidden;
             background: linear-gradient(180deg, #ffffff, var(--slate-50));
-            box-shadow: 0 6px 18px rgba(0, 23, 31, 0.10);
-            border: 2px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 23, 31, 0.11);
+            border: 2.5px solid #ffffff;
             border-bottom: none;
             margin-bottom: -8px;
             position: relative;
@@ -398,13 +432,13 @@
             flex-shrink: 0;
         }
 
-        .speaker-photo-box.featured {
-            width: 174px;
-            height: 188px;
+        #distinguishedShowcase .speaker-photo-box.featured {
+            width: 198px;
+            height: 224px;
             border-radius: 20px 20px 0 0;
         }
 
-        .speaker-photo-box img {
+        #distinguishedShowcase .speaker-photo-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -412,30 +446,37 @@
             display: block;
         }
 
-        .speaker-plate-outer {
+        #distinguishedShowcase .speaker-plate-outer {
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 280px;
+            max-width: 270px;
+            flex: 1 1 auto;
+            display: flex;
         }
 
-        .speaker-plate-outer.featured {
-            max-width: 360px;
+        #distinguishedShowcase .speaker-plate-outer.featured {
+            max-width: 370px;
+            flex: 0 0 auto;
         }
 
-        .speaker-plate {
-            position: relative;
+        #distinguishedShowcase .speaker-plate {
+            width: 100%;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-blue) 100%);
             border: 1.5px solid rgba(76, 201, 240, 0.5);
             border-bottom: 3px solid var(--brand-accent);
             box-shadow: 0 10px 22px rgba(0, 23, 31, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
         }
 
-        .speaker-plate-inner {
-            padding: 0.72rem 0.9rem;
-            min-height: 76px;
+        #distinguishedShowcase .speaker-plate-inner {
+            width: 100%;
+            padding: 0.78rem 0.8rem;
+            min-height: 86px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -443,96 +484,98 @@
             text-align: center;
         }
 
-        .speaker-plate-outer.featured .speaker-plate-inner {
-            padding: 0.95rem 1.25rem;
-            min-height: 90px;
+        #distinguishedShowcase .speaker-plate-outer.featured .speaker-plate-inner {
+            padding: 1rem 1.35rem;
+            min-height: 98px;
         }
 
-        .speaker-plate-text {
+        #distinguishedShowcase .speaker-plate-text {
             width: 100%;
+            min-width: 0;
         }
 
-        .speaker-name {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'DM Sans', 'Inter', sans-serif;
+        #distinguishedShowcase .speaker-name {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.02rem;
             color: #ffffff;
-            margin-bottom: 0.2rem;
-            line-height: 1.25;
+            margin: 0 0 0.22rem 0;
+            line-height: 1.25 !important;
             letter-spacing: -0.01em;
         }
 
-        .speaker-plate-outer.featured .speaker-name {
-            font-size: 1.32rem;
+        #distinguishedShowcase .speaker-plate-outer.featured .speaker-name {
+            font-size: 1.36rem;
         }
 
-        .speaker-affil {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', sans-serif;
+        #distinguishedShowcase .speaker-affil {
             font-weight: 500;
-            font-size: 0.79rem;
+            font-size: 0.81rem;
             color: #bae6fd;
-            line-height: 1.35;
-            margin-bottom: 0;
+            line-height: 1.34 !important;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
-        .speaker-plate-outer.featured .speaker-affil {
-            font-size: 0.92rem;
+        #distinguishedShowcase .speaker-plate-outer.featured .speaker-affil {
+            font-size: 0.95rem;
         }
 
-        /* Panel 6 responsive 5-speaker layout: 2-1-2 staggered on lg+, balanced 2+2+1 wrap on <lg */
-        .panel-staggered-5 {
+        /* 4-column Sponsor Grid (16 cells = 4 exact balanced rows filling the taller stage) */
+        #distinguishedShowcase .led-sponsor-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.25rem 1.5rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.8rem;
             align-items: center;
+            padding: 0.25rem 0;
         }
 
-        .panel-staggered-5 > .speaker-unit:nth-child(1) { grid-column: 1; grid-row: 1; }
-        .panel-staggered-5 > .speaker-unit:nth-child(2) { grid-column: 3; grid-row: 1; }
-        .panel-staggered-5 > .speaker-unit:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-        .panel-staggered-5 > .speaker-unit:nth-child(4) { grid-column: 1; grid-row: 2; }
-        .panel-staggered-5 > .speaker-unit:nth-child(5) { grid-column: 3; grid-row: 2; }
-
-        .showcase-sponsor-tile {
+        #distinguishedShowcase .showcase-sponsor-tile {
             background: #ffffff;
-            border: 1.5px solid var(--slate-200);
+            border: 1px solid var(--slate-200);
             border-radius: 12px;
-            padding: 0.75rem;
-            height: 92px;
+            padding: 0.7rem;
+            height: 84px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 16px rgba(0, 23, 31, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            box-shadow: 0 5px 14px rgba(0, 23, 31, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        .showcase-sponsor-tile:hover {
-            transform: translateY(-3px);
+        #distinguishedShowcase .showcase-sponsor-tile:hover {
+            transform: translateY(-2px);
             border-color: var(--brand-accent);
-            box-shadow: 0 10px 22px rgba(0, 52, 89, 0.12);
+            box-shadow: 0 8px 18px rgba(0, 52, 89, 0.11);
         }
 
-        .showcase-sponsor-tile img {
-            max-height: 56px;
+        #distinguishedShowcase .showcase-sponsor-tile img {
+            max-height: 54px;
             max-width: 100%;
             width: auto;
             object-fit: contain;
         }
 
-        .showcase-wave-wrap {
+        #distinguishedShowcase .showcase-sponsor-tile.sponsor-wide {
+            grid-column: span 2;
+        }
+
+        #distinguishedShowcase .showcase-wave-wrap {
             position: relative;
             z-index: 1;
             margin-top: 0.5rem;
-            line-height: 0;
+            line-height: 0 !important;
         }
 
-        .showcase-wave-svg {
+        #distinguishedShowcase .showcase-wave-svg {
             width: 100%;
-            height: 52px;
+            height: 48px;
             display: block;
         }
 
-        .showcase-footer-bar {
+        #distinguishedShowcase .showcase-footer-bar {
             position: relative;
             z-index: 2;
             background: linear-gradient(90deg, var(--brand-dark) 0%, var(--brand-blue) 60%, var(--brand-accent) 100%);
@@ -542,22 +585,22 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.5rem 1rem;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', sans-serif;
+            gap: 0.35rem 1rem;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            line-height: 1.3 !important;
             letter-spacing: 0.01em;
         }
 
-        .showcase-controls {
+        #distinguishedShowcase .showcase-controls {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.85rem;
-            margin-top: 1.25rem;
+            margin-top: 1.15rem;
         }
 
-        .showcase-nav-btn {
+        #distinguishedShowcase .showcase-nav-btn {
             width: 38px;
             height: 38px;
             border-radius: 50%;
@@ -568,25 +611,25 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 23, 31, 0.06);
+            box-shadow: 0 3px 10px rgba(0, 23, 31, 0.06);
             transition: all 0.25s ease;
             flex-shrink: 0;
         }
 
-        .showcase-nav-btn:hover {
+        #distinguishedShowcase .showcase-nav-btn:hover {
             background: var(--brand-blue);
             color: #ffffff;
             border-color: var(--brand-blue);
         }
 
-        .showcase-dots {
+        #distinguishedShowcase .showcase-dots {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.4rem;
+            gap: 0.42rem;
         }
 
-        .showcase-dot {
+        #distinguishedShowcase .showcase-dot {
             width: 20px;
             height: 6px;
             border-radius: 999px;
@@ -597,142 +640,152 @@
             transition: all 0.3s ease;
         }
 
-        .showcase-dot.active {
+        #distinguishedShowcase .showcase-dot.active {
             width: 38px;
             background: linear-gradient(90deg, var(--brand-accent), var(--brand-blue));
         }
 
-        /* Tablet & below (<992px) */
+        /* Tablet landscape / small laptop (<992px) */
         @media (max-width: 991.98px) {
-            .showcase-inner {
-                padding: 1.75rem 1.25rem 1rem;
+            #distinguishedShowcase .showcase-stage,
+            #distinguishedShowcase .showcase-slide {
+                min-height: 360px;
             }
 
-            .showcase-stage {
-                min-height: 0;
-                display: block;
+            #distinguishedShowcase .speaker-photo-box {
+                width: 126px;
+                height: 142px;
             }
 
-            .panel-staggered-5 {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 1rem;
+            #distinguishedShowcase .led-grid.cols-5 > .speaker-unit {
+                width: calc(33.333% - 0.7rem);
             }
 
-            .panel-staggered-5 > .speaker-unit {
-                width: calc(50% - 0.5rem);
-            }
-
-            .speaker-photo-box {
-                width: 114px;
-                height: 124px;
-            }
-
-            .speaker-plate-outer {
-                max-width: 250px;
+            #distinguishedShowcase .led-sponsor-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
         }
 
-        /* Mobile (<768px) */
+        /* Small tablet & large phones (<768px) */
         @media (max-width: 767.98px) {
-            .showcase-section {
-                padding: 2rem 0.75rem 2.5rem;
+            #distinguishedShowcase.showcase-section {
+                padding: 1.75rem 0.75rem 2.25rem;
             }
 
-            .showcase-board {
+            #distinguishedShowcase .showcase-board {
                 border-radius: 16px;
             }
 
-            .showcase-inner {
-                padding: 1.35rem 0.85rem 0.85rem;
+            #distinguishedShowcase .showcase-inner {
+                padding: 1.4rem 0.9rem 0.85rem;
             }
 
-            .showcase-header-pill {
-                padding: 0.58rem 1.15rem;
-                border-radius: 14px;
+            #distinguishedShowcase .showcase-stage,
+            #distinguishedShowcase .showcase-slide {
+                min-height: 320px;
             }
 
-            .speaker-photo-box {
-                width: 96px;
-                height: 106px;
+            #distinguishedShowcase .showcase-header-wrap {
+                margin-bottom: 1.25rem;
+            }
+
+            #distinguishedShowcase .showcase-header-pill {
+                padding: 0.52rem 1.2rem;
+                border-radius: 12px;
+            }
+
+            #distinguishedShowcase .led-grid {
+                gap: 0.7rem;
+            }
+
+            #distinguishedShowcase .led-grid.cols-4 > .speaker-unit,
+            #distinguishedShowcase .led-grid.cols-5 > .speaker-unit {
+                width: calc(50% - 0.4rem);
+            }
+
+            #distinguishedShowcase .speaker-photo-box {
+                width: 108px;
+                height: 122px;
                 border-radius: 12px 12px 0 0;
                 margin-bottom: -6px;
             }
 
-            .speaker-photo-box.featured {
-                width: 144px;
-                height: 156px;
+            #distinguishedShowcase .speaker-photo-box.featured {
+                width: 152px;
+                height: 170px;
             }
 
-            .speaker-plate-inner {
-                padding: 0.55rem 0.5rem;
+            #distinguishedShowcase .speaker-plate-inner {
+                padding: 0.55rem 0.55rem;
                 min-height: 68px;
             }
 
-            .speaker-name {
+            #distinguishedShowcase .speaker-name {
                 font-size: 0.88rem;
             }
 
-            .speaker-plate-outer.featured .speaker-name {
-                font-size: 1.15rem;
+            #distinguishedShowcase .speaker-plate-outer.featured .speaker-name {
+                font-size: 1.14rem;
             }
 
-            .speaker-affil {
+            #distinguishedShowcase .speaker-affil {
                 font-size: 0.72rem;
-                line-height: 1.3;
             }
 
-            .showcase-sponsor-tile {
-                height: 74px;
-                padding: 0.5rem;
+            #distinguishedShowcase .led-sponsor-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.5rem;
             }
 
-            .showcase-sponsor-tile img {
-                max-height: 44px;
+            #distinguishedShowcase .showcase-sponsor-tile {
+                height: 68px;
+                padding: 0.45rem;
             }
 
-            .showcase-wave-svg {
-                height: 36px;
+            #distinguishedShowcase .showcase-sponsor-tile img {
+                max-height: 42px;
             }
 
-            .showcase-footer-bar {
+            #distinguishedShowcase .showcase-wave-svg {
+                height: 30px;
+            }
+
+            #distinguishedShowcase .showcase-footer-bar {
                 font-size: 0.78rem;
-                padding: 0.6rem 1rem;
+                padding: 0.55rem 0.9rem;
                 justify-content: center;
                 text-align: center;
             }
         }
 
-        /* Extra-small phones (<420px) */
-        @media (max-width: 419.98px) {
-            .showcase-inner {
-                padding: 1.15rem 0.6rem 0.75rem;
+        /* Extra-small phones (<400px) */
+        @media (max-width: 399.98px) {
+            #distinguishedShowcase .showcase-inner {
+                padding: 1.15rem 0.6rem 0.7rem;
             }
 
-            .speaker-photo-box {
-                width: 84px;
-                height: 92px;
+            #distinguishedShowcase .speaker-photo-box {
+                width: 92px;
+                height: 104px;
             }
 
-            .speaker-plate-inner {
-                padding: 0.48rem 0.4rem;
-                min-height: 64px;
-            }
-
-            .speaker-name {
+            #distinguishedShowcase .speaker-name {
                 font-size: 0.8rem;
             }
 
-            .speaker-affil {
+            #distinguishedShowcase .speaker-affil {
                 font-size: 0.67rem;
             }
 
-            .showcase-dot {
+            #distinguishedShowcase .led-sponsor-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            #distinguishedShowcase .showcase-dot {
                 width: 14px;
             }
 
-            .showcase-dot.active {
+            #distinguishedShowcase .showcase-dot.active {
                 width: 28px;
             }
         }
@@ -1296,10 +1349,10 @@
                 <div class="showcase-stage">
                     <!-- PANEL 1: HONORARY GENERAL CHAIR - ANIL K JAIN -->
                     <div class="showcase-slide active" data-slide="0">
-                        <div class="text-center mb-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished Honorary General Chair</span>
                         </div>
-                        <div class="d-flex justify-content-center py-3">
+                        <div class="led-single">
                             <div class="speaker-unit">
                                 <div class="speaker-photo-box featured">
                                     <img src="assets/images/AnilKJain.jpg" alt="Anil K Jain">
@@ -1320,10 +1373,10 @@
 
                     <!-- PANEL 2: HONORARY GENERAL CHAIR - B. B. CHAUDHURI -->
                     <div class="showcase-slide" data-slide="1">
-                        <div class="text-center mb-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished Honorary General Chair</span>
                         </div>
-                        <div class="d-flex justify-content-center py-3">
+                        <div class="led-single">
                             <div class="speaker-unit">
                                 <div class="speaker-photo-box featured">
                                     <img src="assets/images/B. B. Chaudhuri.jpg" alt="B. B. Chaudhuri">
@@ -1344,10 +1397,10 @@
 
                     <!-- PANEL 3: DISTINGUISHED GUEST - KARTHIK NANDAKUMAR -->
                     <div class="showcase-slide" data-slide="2">
-                        <div class="text-center mb-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished Guest</span>
                         </div>
-                        <div class="d-flex justify-content-center py-3">
+                        <div class="led-single">
                             <div class="speaker-unit">
                                 <div class="speaker-photo-box featured">
                                     <img src="assets/images/KarthikNandakumar.jpg" alt="Karthik Nandakumar">
@@ -1368,92 +1421,65 @@
 
                     <!-- PANEL 4: GENERAL CHAIRS -->
                     <div class="showcase-slide" data-slide="3">
-                        <div class="text-center mb-3 mb-md-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished General Chairs</span>
                         </div>
-                        <div class="row g-4 justify-content-center mb-3">
-                            <div class="col-12 col-sm-6 col-lg-4">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/rajagopalan-an.jpg" alt="A. N. Rajagopalan">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">A. N. Rajagopalan</h3>
-                                                    <p class="speaker-affil">IIT Madras, India</p>
-                                                </div>
+                        <div class="led-grid cols-4">
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/rajagopalan-an.jpg" alt="A. N. Rajagopalan">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">A. N. Rajagopalan</h3>
+                                                <p class="speaker-affil">IIT Madras, India</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-12 col-sm-6 col-lg-4">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/AVBabu.png" alt="A. V. Babu">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">A. V. Babu</h3>
-                                                    <p class="speaker-affil">NIT Calicut, India</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/AVBabu.png" alt="A. V. Babu">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">A. V. Babu</h3>
+                                                <p class="speaker-affil">NIT Calicut, India</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-12 col-sm-6 col-lg-4">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/ChristopheCharrier.jpg" alt="Christophe Charrier">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Christophe Charrier</h3>
-                                                    <p class="speaker-affil">Universit&eacute; de Caen Normandie</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/Prasad.jpg" alt="Prasad Krishna">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Prasad Krishna</h3>
+                                                <p class="speaker-affil">Director, NIT Calicut, India</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row g-4 justify-content-center">
-                            <div class="col-12 col-sm-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/Prasad.jpg" alt="Prasad Krishna">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Prasad Krishna</h3>
-                                                    <p class="speaker-affil">Director, NIT Calicut, India</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/Balasubramanian.jpg" alt="R. Balasubramanian">
                                 </div>
-                            </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/Balasubramanian.jpg" alt="R. Balasubramanian">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">R. Balasubramanian</h3>
-                                                    <p class="speaker-affil">IIT Roorkee, India</p>
-                                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">R. Balasubramanian</h3>
+                                                <p class="speaker-affil">IIT Roorkee, India</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1462,75 +1488,67 @@
                         </div>
                     </div>
 
-                    <!-- PANEL 5: KEYNOTE SPEAKERS SET 1 (2x2 SPACED LAYOUT) -->
+                    <!-- PANEL 5: KEYNOTE SPEAKERS SET 1 -->
                     <div class="showcase-slide" data-slide="4">
-                        <div class="text-center mb-3 mb-md-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished Keynote Speakers</span>
                         </div>
-                        <div class="row g-2 g-sm-3 g-md-4 justify-content-around">
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/Tanusree.jpg" alt="Smt. Tanusree Deb Barma, IAS">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Smt. Tanusree Deb Barma, IAS</h3>
-                                                    <p class="speaker-affil">WDAT Technology Centre, Bengaluru</p>
-                                                </div>
+                        <div class="led-grid cols-4">
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/Tanusree.jpg" alt="Smt. Tanusree Deb Barma, IAS">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Smt. Tanusree Deb Barma, IAS</h3>
+                                                <p class="speaker-affil">WDAT Technology Centre, Bengaluru</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/ThamarSolorio.jpg" alt="Thamar Solorio">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Thamar Solorio</h3>
-                                                    <p class="speaker-affil">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), UAE</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/ThamarSolorio.jpg" alt="Thamar Solorio">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Thamar Solorio</h3>
+                                                <p class="speaker-affil">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), UAE</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/TapanKumarGandhi.jpg" alt="Tapan Kumar Gandhi">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Tapan Kumar Gandhi</h3>
-                                                    <p class="speaker-affil">Indian Institute of Technology, Delhi, India</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/TapanKumarGandhi.jpg" alt="Tapan Kumar Gandhi">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Tapan Kumar Gandhi</h3>
+                                                <p class="speaker-affil">Indian Institute of Technology, Delhi, India</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/XiaomingLiu.jpg" alt="Xiaoming Liu">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Xiaoming Liu</h3>
-                                                    <p class="speaker-affil">University of North Carolina at Chapel Hill, USA</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/XiaomingLiu.jpg" alt="Xiaoming Liu">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Xiaoming Liu</h3>
+                                                <p class="speaker-affil">University of North Carolina at Chapel Hill, USA</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1539,93 +1557,82 @@
                         </div>
                     </div>
 
-                    <!-- PANEL 6: KEYNOTE SPEAKERS SET 2 (STAGGERED 2-1-2 LAYOUT MATCHING SLIDE) -->
+                    <!-- PANEL 6: KEYNOTE SPEAKERS SET 2 -->
                     <div class="showcase-slide" data-slide="5">
-                        <div class="text-center mb-3 mb-md-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished Keynote Speakers</span>
                         </div>
-                        <div class="row g-4 align-items-center justify-content-center">
-                            <!-- Left Column: Jaya Bindra & Fahad Shahbaz Khan -->
-                            <div class="col-12 col-md-6 col-lg-4 d-flex flex-column gap-4">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/JayaBindra.jpg" alt="Jaya Bindra">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Jaya Bindra</h3>
-                                                    <p class="speaker-affil">Infineon Technologies</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                        <div class="led-grid cols-5">
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/JayaBindra.jpg" alt="Jaya Bindra">
                                 </div>
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/FahadShahbazKhan.jpg" alt="Fahad Shahbaz Khan">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Fahad Shahbaz Khan</h3>
-                                                    <p class="speaker-affil">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), UAE</p>
-                                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Jaya Bindra</h3>
+                                                <p class="speaker-affil">Infineon Technologies</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Center Column: P P Anilkumar -->
-                            <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/PPAnilKumar.png" alt="P. P. Anil Kumar">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">P. P. Anil Kumar</h3>
-                                                    <p class="speaker-affil">NIT Calicut</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/FahadShahbazKhan.jpg" alt="Fahad Shahbaz Khan">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Fahad Shahbaz Khan</h3>
+                                                <p class="speaker-affil">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), UAE</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Right Column: Shree K. Nayar & R. Venkatesh Babu -->
-                            <div class="col-12 col-md-12 col-lg-4 d-flex flex-column flex-md-row flex-lg-column justify-content-center gap-4">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/ShreeKNayar.jpg" alt="Shree K. Nayar">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Shree K. Nayar</h3>
-                                                    <p class="speaker-affil">Columbia University, USA</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/PPAnilKumar.png" alt="P. P. Anil Kumar">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">P. P. Anil Kumar</h3>
+                                                <p class="speaker-affil">NIT Calicut</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/VenkateshBabu.jpg" alt="R. Venkatesh Babu">
+                            </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/ShreeKNayar.jpg" alt="Shree K. Nayar">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Shree K. Nayar</h3>
+                                                <p class="speaker-affil">Columbia University, USA</p>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">R. Venkatesh Babu</h3>
-                                                    <p class="speaker-affil">Indian Institute of Science (IISc), Bengaluru, India</p>
-                                                </div>
+                                </div>
+                            </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/VenkateshBabu.jpg" alt="R. Venkatesh Babu">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">R. Venkatesh Babu</h3>
+                                                <p class="speaker-affil">Indian Institute of Science (IISc), Bengaluru, India</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1634,75 +1641,67 @@
                         </div>
                     </div>
 
-                    <!-- PANEL 7: TUTORIAL SPEAKERS (2x2) -->
+                    <!-- PANEL 7: TUTORIAL SPEAKERS -->
                     <div class="showcase-slide" data-slide="6">
-                        <div class="text-center mb-3 mb-md-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Meet Our Distinguished Tutorial Speakers</span>
                         </div>
-                        <div class="row g-2 g-sm-3 g-md-4 justify-content-around">
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/ArunRoss.jpg" alt="Prof. Arun Ross">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Prof. Arun Ross</h3>
-                                                    <p class="speaker-affil">Michigan State University, USA</p>
-                                                </div>
+                        <div class="led-grid cols-4">
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/ArunRoss.jpg" alt="Prof. Arun Ross">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Prof. Arun Ross</h3>
+                                                <p class="speaker-affil">Michigan State University, USA</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/Santosh.jpg" alt="Dr. Santosh Kumar Vipparthi">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Dr. Santosh Kumar Vipparthi</h3>
-                                                    <p class="speaker-affil">Indian Institute of Technology, Ropar, India</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/Santosh.jpg" alt="Dr. Santosh Kumar Vipparthi">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Dr. Santosh Kumar Vipparthi</h3>
+                                                <p class="speaker-affil">Indian Institute of Technology, Ropar, India</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/StevenleMoan.png" alt="Steven Le Moan">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Steven Le Moan</h3>
-                                                    <p class="speaker-affil">Norwegian University of Science and Technology (NTNU), Norway</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/StevenleMoan.png" alt="Steven Le Moan">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Steven Le Moan</h3>
+                                                <p class="speaker-affil">Norwegian University of Science and Technology (NTNU), Norway</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-5">
-                                <div class="speaker-unit">
-                                    <div class="speaker-photo-box">
-                                        <img src="assets/images/SuchendraBhanarkar.png" alt="Suchendra M. Bhandarkar">
-                                    </div>
-                                    <div class="speaker-plate-outer">
-                                        <div class="speaker-plate">
-                                            <div class="speaker-plate-inner">
-                                                <div class="speaker-plate-text">
-                                                    <h3 class="speaker-name">Suchendra M. Bhandarkar</h3>
-                                                    <p class="speaker-affil">University of Georgia</p>
-                                                </div>
+                            <div class="speaker-unit">
+                                <div class="speaker-photo-box">
+                                    <img src="assets/images/SuchendraBhanarkar.png" alt="Suchendra M. Bhandarkar">
+                                </div>
+                                <div class="speaker-plate-outer">
+                                    <div class="speaker-plate">
+                                        <div class="speaker-plate-inner">
+                                            <div class="speaker-plate-text">
+                                                <h3 class="speaker-name">Suchendra M. Bhandarkar</h3>
+                                                <p class="speaker-affil">University of Georgia</p>
                                             </div>
                                         </div>
                                     </div>
@@ -1713,80 +1712,55 @@
 
                     <!-- PANEL 8: OUR SPONSORS -->
                     <div class="showcase-slide" data-slide="7">
-                        <div class="text-center mb-3 mb-md-4">
+                        <div class="showcase-header-wrap">
                             <span class="showcase-header-pill">Our Sponsors</span>
                         </div>
-                        <div class="row g-2 g-sm-3 justify-content-center py-2">
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="./sponsorship.html" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/capsnet.png" alt="CapsNetwork">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.infineon.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/infineon-logo.png" alt="Infineon Technologies">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.mathworks.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/mathworks.png" alt="MathWorks">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/NPTEL.png" alt="NPTEL">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.vehant.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/vehant.jpeg" alt="Vehant Technologies">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/UGC_India_Logo.png" alt="UGC India">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://hkdir.no/en" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/NDHES_NorwegianDirectorate.png" alt="NDHES">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.forskningsradet.no/en/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/Research_Council_of_Norway.svg" alt="The Research Council of Norway">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.zkteco.com/en/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/ZKTECO_logo.png" alt="ZKTeco" style="filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.55)) drop-shadow(0 0 1px rgba(15, 23, 42, 0.35));">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://esslsecurity.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/esslogo.png" alt="eSSL Security">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.anrfonline.in/ANRF/HomePage" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/ANRF.jpeg" alt="ANRF">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://www.idemia.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/IDEMIA.jpeg" alt="IDEMIA">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://uidai.gov.in/hi" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/aadharlogo.svg" alt="Aadhaar - UIDAI">
-                                </a>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-2">
-                                <a href="https://sangraha.nitc.ac.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
-                                    <img src="assets/images/sangraha.png" alt="Sangraha CoEUPD - NITC">
-                                </a>
-                            </div>
+                        <div class="led-sponsor-grid">
+                            <a href="./sponsorship.html" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/capsnet.png" alt="CapsNetwork">
+                            </a>
+                            <a href="https://www.infineon.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/infineon-logo.png" alt="Infineon Technologies">
+                            </a>
+                            <a href="https://www.mathworks.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/mathworks.png" alt="MathWorks">
+                            </a>
+                            <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/NPTEL.png" alt="NPTEL">
+                            </a>
+                            <a href="https://www.vehant.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/vehant.jpeg" alt="Vehant Technologies">
+                            </a>
+                            <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/UGC_India_Logo.png" alt="UGC India">
+                            </a>
+                            <a href="https://hkdir.no/en" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/NDHES_NorwegianDirectorate.png" alt="NDHES">
+                            </a>
+                            <a href="https://www.forskningsradet.no/en/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/Research_Council_of_Norway.svg" alt="The Research Council of Norway">
+                            </a>
+                            <a href="https://www.zkteco.com/en/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/ZKTECO_logo.png" alt="ZKTeco" style="filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.55)) drop-shadow(0 0 1px rgba(15, 23, 42, 0.35));">
+                            </a>
+                            <a href="https://esslsecurity.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/esslogo.png" alt="eSSL Security">
+                            </a>
+                            <a href="https://www.anrfonline.in/ANRF/HomePage" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/ANRF.jpeg" alt="ANRF">
+                            </a>
+                            <a href="https://www.idemia.com/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/IDEMIA.jpeg" alt="IDEMIA">
+                            </a>
+                            <a href="https://uidai.gov.in/hi" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/aadharlogo.svg" alt="Aadhaar - UIDAI">
+                            </a>
+                            <a href="https://sangraha.nitc.ac.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/sangraha.png" alt="Sangraha CoEUPD - NITC">
+                            </a>
+                            <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile sponsor-wide text-decoration-none">
+                                <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab">
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1947,19 +1921,26 @@
     <section class="sponsors-section" style="background-color: #eef2f5;">
         <div class="container">
 
-            <!-- Organizers: NITC & NTNU -->
+            <!-- Organizers: NITC, NTNU & Colourlab -->
             <div class="row justify-content-center g-4 mb-5 reveal-text">
-                <div class="col-12 col-sm-6 col-md-5 col-lg-4 d-flex justify-content-center">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex justify-content-center">
                     <div class="sponsor-card">
                         <a href="https://nitc.ac.in/" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
                             <img src="assets/images/nitc.png" alt="NITC">
                         </a>
                     </div>
                 </div>
-                <div class="col-12 col-sm-6 col-md-5 col-lg-4 d-flex justify-content-center">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex justify-content-center">
                     <div class="sponsor-card">
                         <a href="https://www.ntnu.edu/" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
                             <img src="assets/images/NTNU_Brandmark" alt="NTNU">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-8 col-md-4 col-lg-4 d-flex justify-content-center">
+                    <div class="sponsor-card">
+                        <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
+                            <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab">
                         </a>
                     </div>
                 </div>
@@ -2183,29 +2164,39 @@
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </a>
                         </div>
-
                     </div>
                 </div>
 
-                <div class="col-lg-4 d-flex justify-content-center justify-content-lg-end">
-                    <nav class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-4 fs-6 fw-bold">
-                        <a href="cfp.html"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Call
-                            for Papers</a>
-                        <a href="registration.html"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Registration</a>
-                        <a href="important-dates.html"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Dates</a>
-                        <a href="mailto:cvip_2026@nitc.ac.in"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Contact
-                            Email : cvip_2026@nitc.ac.in </a>
-
-                    </nav>
+                <div
+                    class="col-lg-4 d-flex flex-column align-items-center align-items-lg-end justify-content-center text-center text-lg-end">
+                    <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer"
+                        class="bg-white px-3 py-2 rounded-2 shadow-sm d-inline-block text-decoration-none mb-2"
+                        style="max-width: 340px; width: 100%;">
+                        <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab"
+                            style="width: 100%; height: auto; display: block; object-fit: contain;">
+                    </a>
+                    <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer"
+                        class="text-white text-decoration-none opacity-75 hover-opacity-100 small fw-bold text-uppercase tracking-wide">
+                        The Norwegian Colour and Visual Computing Laboratory
+                    </a>
                 </div>
             </div>
 
-            <div class="mt-5 pt-4 border-top border-white border-opacity-10 text-center">
-                <p class="small text-uppercase tracking-widest opacity-50 mb-0">
+            <div class="mt-4 pt-4 border-top border-white border-opacity-10 d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
+                <nav class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-4 fs-6 fw-bold">
+                    <a href="cfp.html"
+                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Call
+                        for Papers</a>
+                    <a href="registration.html"
+                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Registration</a>
+                    <a href="important-dates.html"
+                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Dates</a>
+                    <a href="mailto:cvip_2026@nitc.ac.in"
+                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Contact
+                        Email : cvip_2026@nitc.ac.in</a>
+                </nav>
+
+                <p class="small text-uppercase tracking-widest opacity-50 mb-0 text-center text-lg-end">
                     &copy; 2026 <span class="text-info fw-bold">CVIP Conference</span>. All rights reserved.
                 </p>
             </div>
@@ -2227,28 +2218,35 @@
             slides[current].classList.add('active');
         }, 5000);
 
-        // Distinguished Leadership & Speakers fading showcase
+        // Distinguished Leadership & Speakers fading showcase (smooth height sync + touch swipe)
         (function () {
             const showcase = document.getElementById('distinguishedShowcase');
             if (!showcase) return;
+            const stage = showcase.querySelector('.showcase-stage');
             const showcaseSlides = showcase.querySelectorAll('.showcase-slide');
-            const tabs = showcase.querySelectorAll('.showcase-tab');
             const dots = showcase.querySelectorAll('.showcase-dot');
             const prevBtn = document.getElementById('showcasePrev');
             const nextBtn = document.getElementById('showcaseNext');
             let activeIndex = 0;
             let timer = null;
+            let touchStartX = null;
+
+            function syncStageHeight() {
+                if (!stage || !showcaseSlides[activeIndex]) return;
+                const minH = window.innerWidth >= 992 ? 440 : (window.innerWidth >= 768 ? 360 : 320);
+                stage.style.height = Math.max(minH, showcaseSlides[activeIndex].offsetHeight) + 'px';
+            }
 
             function showSlide(index) {
                 activeIndex = (index + showcaseSlides.length) % showcaseSlides.length;
                 showcaseSlides.forEach((s, i) => s.classList.toggle('active', i === activeIndex));
-                tabs.forEach((t, i) => t.classList.toggle('active', i === activeIndex));
                 dots.forEach((d, i) => d.classList.toggle('active', i === activeIndex));
+                syncStageHeight();
             }
 
             function startAuto() {
                 stopAuto();
-                timer = setInterval(() => showSlide(activeIndex + 1), 6500);
+                timer = setInterval(() => showSlide(activeIndex + 1), 6000);
             }
 
             function stopAuto() {
@@ -2257,11 +2255,6 @@
                     timer = null;
                 }
             }
-
-            tabs.forEach(tab => tab.addEventListener('click', () => {
-                showSlide(Number(tab.dataset.slide));
-                startAuto();
-            }));
 
             dots.forEach(dot => dot.addEventListener('click', () => {
                 showSlide(Number(dot.dataset.slide));
@@ -2274,6 +2267,25 @@
             showcase.addEventListener('mouseenter', stopAuto);
             showcase.addEventListener('mouseleave', startAuto);
 
+            showcase.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopAuto();
+            }, { passive: true });
+
+            showcase.addEventListener('touchend', (e) => {
+                if (touchStartX !== null) {
+                    const dx = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(dx) > 40) {
+                        showSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+                    }
+                    touchStartX = null;
+                }
+                startAuto();
+            }, { passive: true });
+
+            window.addEventListener('resize', syncStageHeight);
+            window.addEventListener('load', syncStageHeight);
+            syncStageHeight();
             startAuto();
         })();
     </script>
