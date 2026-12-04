@@ -1,42 +1,39 @@
 /* =========================================================================
    REVAMP.CSS — CVIP 2026
-   Typography + Committee cards (CVIP 2025 style)
-   Load AFTER Bootstrap and zoom-fix.css
+   Clean, Crisp Academic Typography (DM Sans Variable + IBM Plex Mono)
    ========================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-/* ─── TYPOGRAPHY ─────────────────────────────────────────────────────── */
+/* --- TYPOGRAPHY TOKENS & OPTICAL RENDERING --- */
 :root {
-    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ink-head: #183a5a;
+    --ink-body: #16202e;
+    --ink-soft: #3c4656;
+    --ink-muted: #6a7383;
 }
 
 html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
 }
 
 html body {
     font-family: var(--font-sans) !important;
-    font-size: 1.125rem !important; /* 18px base for better readability */
-    line-height: 1.75 !important;
-    letter-spacing: -0.011em;
+    font-size: 16.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    color: var(--ink-body);
+    letter-spacing: normal;
+    font-optical-sizing: auto;
 }
 
-html body h1,
-html body h2,
-html body h3,
-html body h4,
-html body h5,
-html body h6 {
-    font-family: var(--font-heading) !important;
-    letter-spacing: -0.025em;
-    font-weight: 800;
-}
-
-/* Force DM Sans on all body text — higher specificity beats inline <style> */
+/* Apply DM Sans with optical sizing across text elements while preserving icon fonts on <i> */
 html body p,
 html body span,
 html body a,
@@ -47,93 +44,656 @@ html body div,
 html body label,
 html body input,
 html body textarea,
+html body button,
+html body summary,
+html body dt,
+html body dd,
 html body .font-montserrat,
 html body .font-inter,
 html body .text-secondary,
+html body .fs-3,
+html body .fs-4,
 html body .fs-5,
 html body .fs-6,
 html body .lh-lg,
 html body .text-justify {
     font-family: var(--font-sans) !important;
+    font-optical-sizing: auto;
 }
 
-/* Section titles — slightly smaller, cleaner */
-.display-5 {
+html body code,
+html body pre,
+html body .mono {
+    font-family: var(--font-mono) !important;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+/* --- NAVIGATION (Just very slightly thinner than previous 700 / 17px, 13" laptop safe) --- */
+html body .navbar .logo-text {
     font-family: var(--font-heading) !important;
-    font-size: 2rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.03em;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
 }
 
-.fs-5 {
-    font-size: 1.125rem !important;
-    line-height: 1.75 !important;
+html body .navbar .nav-link,
+html body .navbar .dropdown-toggle,
+html body .navbar .dropdown-item,
+html body .navbar .navbar-collapse .dropdown-item {
+    font-family: var(--font-sans) !important;
+    font-weight: 630 !important;
+    font-size: 16.5px !important;
+    letter-spacing: -0.005em !important;
+    line-height: 1.4 !important;
 }
 
-p, li, span, div {
-    line-height: 1.75;
+html body .navbar .nav-link,
+html body .navbar .dropdown-toggle {
+    white-space: nowrap !important;
 }
 
-/* Hero text */
-.hero-slider .hero-title {
+html body .navbar .nav-link.nav-active,
+html body .navbar .dropdown-item.active {
+    font-weight: 660 !important;
+}
+
+@media (min-width: 1200px) {
+    html body .navbar .navbar-nav {
+        flex-wrap: nowrap !important;
+    }
+}
+
+/* 13.6" - 15" scaled laptops (1381px to 1580px, e.g. MacBook 13" 1440/1470px, Windows 125% 1536px) */
+@media (min-width: 1381px) and (max-width: 1580px) {
+    html body .navbar .container-fluid,
+    html body .navbar .container-fluid.px-lg-5 {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+    }
+
+    html body .navbar img[alt="NITC"] {
+        height: 48px !important;
+        width: auto !important;
+    }
+
+    html body .navbar img[alt="NTNU"] {
+        height: 42px !important;
+        width: auto !important;
+    }
+
+    html body .navbar .vr {
+        height: 38px !important;
+        margin-left: 6px !important;
+        margin-right: 6px !important;
+    }
+
+    html body .navbar .d-flex.align-items-center.gap-3.gap-md-4 {
+        gap: 0.6rem !important;
+    }
+
+    html body .navbar .logo-text {
+        font-size: 1.54rem !important;
+    }
+
+    html body .navbar .navbar-nav {
+        gap: 1px !important;
+    }
+
+    html body .navbar .nav-link,
+    html body .navbar .dropdown-toggle {
+        font-size: 14.8px !important;
+        padding: 0.45rem 0.5rem !important;
+    }
+
+    html body .navbar .dropdown-toggle::after {
+        margin-left: 5px !important;
+    }
+
+    html body .navbar .navbar-collapse .dropdown-item {
+        font-size: 14.5px !important;
+    }
+}
+
+/* Compact 13" laptops (1200px to 1380px, e.g. Windows 150% 1263px/1280px, 1366px) */
+@media (min-width: 1200px) and (max-width: 1380px) {
+    html body .navbar .container-fluid,
+    html body .navbar .container-fluid.px-lg-5 {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    html body .navbar img[alt="NITC"] {
+        height: 42px !important;
+        width: auto !important;
+    }
+
+    html body .navbar img[alt="NTNU"] {
+        height: 36px !important;
+        width: auto !important;
+    }
+
+    html body .navbar .vr {
+        height: 32px !important;
+        margin-left: 4px !important;
+        margin-right: 4px !important;
+    }
+
+    html body .navbar .d-flex.align-items-center.gap-3.gap-md-4 {
+        gap: 0.45rem !important;
+    }
+
+    html body .navbar .logo-text {
+        font-size: 1.35rem !important;
+    }
+
+    html body .navbar .navbar-nav {
+        gap: 0 !important;
+    }
+
+    html body .navbar .nav-link,
+    html body .navbar .dropdown-toggle {
+        font-size: 13.8px !important;
+        padding: 0.42rem 0.4rem !important;
+    }
+
+    html body .navbar .dropdown-toggle::after {
+        margin-left: 4px !important;
+    }
+
+    html body .navbar .navbar-collapse .dropdown-item {
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    html body .navbar .logo-text {
+        font-size: 1.65rem !important;
+    }
+
+    html body .navbar .nav-link,
+    html body .navbar .dropdown-toggle,
+    html body .navbar .navbar-collapse .dropdown-item {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    html body .navbar .logo-text {
+        font-size: 1.45rem !important;
+    }
+}
+
+/* --- TAME EXCESS BOLDNESS (.fw-bold, <strong>, inline 800/900) OUTSIDE NAVBAR --- */
+html body :where(:not(.navbar)) .fw-bold,
+html body :where(:not(.navbar)) .fw-bolder,
+html body :where(:not(.navbar)) .fw-black {
+    font-weight: 560 !important;
+}
+
+html body :where(:not(.navbar)) .fw-semibold {
+    font-weight: 520 !important;
+}
+
+html body p strong,
+html body p b,
+html body li strong,
+html body li b,
+html body td strong,
+html body td b {
+    font-weight: 560 !important;
+}
+
+html body [style*="font-weight: 800"]:not(.logo-text),
+html body [style*="font-weight:800"]:not(.logo-text),
+html body [style*="font-weight: 900"],
+html body [style*="font-weight:900"] {
+    font-weight: 600 !important;
+}
+
+/* --- HEADINGS: CRISP SEMIBOLD (600 / 560), NEVER HEAVY 700/800/900 --- */
+html body h1,
+html body h1.fw-bold,
+html body h1.fw-semibold,
+html body h2,
+html body h2.fw-bold,
+html body h2.fw-semibold,
+html body h3,
+html body h3.fw-bold,
+html body h3.fw-semibold {
     font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.02em !important;
+    font-optical-sizing: auto;
 }
 
-.page-hero h1 {
+html body h4,
+html body h4.fw-bold,
+html body h4.fw-semibold,
+html body h5,
+html body h5.fw-bold,
+html body h5.fw-semibold,
+html body h6,
+html body h6.fw-bold,
+html body h6.fw-semibold,
+html body .h4,
+html body .h5,
+html body .h5.fw-bold,
+html body .h6 {
     font-family: var(--font-heading) !important;
-    font-size: 3rem !important;
+    font-weight: 560 !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.012em !important;
+    font-optical-sizing: auto;
+}
+
+/* --- PROSE & INTRO COPY (Light, Airy Regular 400 like Reference Site) --- */
+html body p,
+html body li {
+    font-weight: 400;
+    line-height: 1.68;
+}
+
+html body .text-secondary,
+html body p.text-secondary,
+html body div.text-secondary {
+    color: var(--ink-soft) !important;
+    font-weight: 400 !important;
+}
+
+html body p.fs-4,
+html body div.fs-4,
+html body p.fs-5,
+html body div.fs-5,
+html body ul.fs-5,
+html body ol.fs-5 {
+    font-size: 1.04rem !important;
+    font-weight: 400 !important;
+    line-height: 1.68 !important;
+}
+
+/* Keep callout banners readable at subtle medium weight rather than thick bold */
+html body .register-banner p.fs-5,
+html body .publication-box p.h5 {
+    font-weight: 520 !important;
+    font-size: 1.06rem !important;
+    line-height: 1.55 !important;
+}
+
+html body .publication-box p.text-uppercase {
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.1em !important;
+}
+
+/* --- SCROLLING ANNOUNCEMENT BAR --- */
+html body .marquee-content,
+html body .marquee-content.fw-bold {
+    font-family: var(--font-sans) !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+/* --- HERO SECTIONS --- */
+html body .hero-slider h2:not(.hero-title) {
+    font-family: var(--font-sans) !important;
+    font-size: clamp(1.1rem, 1.75vw, 1.38rem) !important;
+    font-weight: 450 !important;
+    letter-spacing: 0.025em !important;
+    line-height: 1.35 !important;
+    text-shadow: 0 2px 10px rgba(0, 15, 28, 0.75) !important;
+}
+
+html body .hero-slider .hero-title,
+html body .hero-slider h1.hero-title,
+html body .hero-slider h2.hero-title {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(2.35rem, 4.6vw, 3.65rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.02em !important;
+    text-shadow: 0 2px 12px rgba(0, 15, 28, 0.78), 0 4px 28px rgba(0, 15, 28, 0.5) !important;
+}
+
+html body .hero-slider .hero-accent-text {
+    color: #7DD3FC !important;
+    font-weight: 640 !important;
+    text-shadow: 0 2px 10px rgba(0, 15, 28, 0.92), 0 4px 26px rgba(0, 15, 28, 0.7) !important;
+}
+
+html body .hero-slider p.fs-3 {
+    font-size: clamp(1.12rem, 1.85vw, 1.35rem) !important;
+    font-weight: 480 !important;
+    line-height: 1.4 !important;
+    text-shadow: 0 2px 10px rgba(0, 15, 28, 0.75) !important;
+}
+
+html body .hero-slider .hero-org-line,
+html body .hero-slider p.fs-3.fw-bold,
+html body .hero-slider p.fs-5,
+html body .hero-slider p.fs-5.fw-bold {
+    color: #7DD3FC !important;
+    font-size: clamp(1.02rem, 1.55vw, 1.2rem) !important;
+    font-weight: 580 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.01em !important;
+    text-shadow: 0 2px 10px rgba(0, 15, 28, 0.92), 0 4px 26px rgba(0, 15, 28, 0.7) !important;
+}
+
+html body .page-hero h1,
+html body .page-hero .hero-title,
+html body .display-3 {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(2.05rem, 3.6vw, 2.9rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.14 !important;
+    letter-spacing: -0.02em !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* --- SECTION HEADINGS --- */
+html body .display-5,
+html body .display-5.fw-bold,
+html body .section-header,
+html body .section-title,
+html body .section-title.fw-bold,
+html body .group-title,
+html body .sponsors-section h3,
+html body .sponsors-section h3.fw-bold,
+html body .submission-card h2,
+html body .submission-card h2.fw-bold,
+html body .section-padding > .container > .text-center > h2 {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(1.75rem, 2.75vw, 2.35rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* --- BUTTONS (Sleek, Refined Academic Proportions) --- */
+html body .btn:not(.view-profile-btn) {
+    font-family: var(--font-sans) !important;
+    font-weight: 540 !important;
+    font-size: 0.94rem !important;
+    letter-spacing: 0.005em !important;
+    text-transform: none !important;
+    line-height: 1.4 !important;
+    border-radius: 6px !important;
+}
+
+html body .hero-slider .btn,
+html body .brochure-btn-section .btn,
+html body .submission-card .btn {
+    padding: 0.72rem 1.55rem !important;
+}
+
+/* --- DISTINGUISHED SHOWCASE (LED WALL) --- */
+html body #distinguishedShowcase .showcase-header-pill {
+    font-weight: 560 !important;
+    letter-spacing: 0.07em !important;
+    font-size: clamp(0.8rem, 1.45vw, 0.98rem) !important;
+}
+
+html body #distinguishedShowcase .speaker-name {
+    font-weight: 580 !important;
+    letter-spacing: -0.01em !important;
+}
+
+html body #distinguishedShowcase .speaker-affil {
+    font-weight: 400 !important;
+}
+
+html body #distinguishedShowcase .showcase-footer-bar {
+    font-weight: 500 !important;
+}
+
+/* --- TABLES & BADGES --- */
+html body table th,
+html body .tier-table thead th {
+    font-weight: 560 !important;
+    font-size: 0.93rem;
+    line-height: 1.4;
+}
+
+html body table td {
+    font-weight: 400;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+html body .important-dates-card td:last-child,
+html body .fee-table .price-cell,
+html body .fee-amt,
+html body .check-yes {
+    font-weight: 560 !important;
+}
+
+html body .fee-curr {
+    font-weight: 500 !important;
+}
+
+html body .badge-platinum,
+html body .badge-diamond,
+html body .badge-gold,
+html body .badge-silver,
+html body .badge-bronze,
+html body .badge-special {
+    font-weight: 580 !important;
+    font-size: 0.88rem !important;
+}
+
+/* --- KEYNOTE & TUTORIAL CARDS (Wider, Sleek, Uncrowded Layout) --- */
+html body .speaker-section-container {
+    max-width: 1340px !important;
+    padding-left: clamp(16px, 3vw, 36px) !important;
+    padding-right: clamp(16px, 3vw, 36px) !important;
+}
+
+html body .speaker-section-container .col-lg-11.col-xl-10 {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 1260px !important;
+}
+
+html body .keynote-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 10px 28px -14px rgba(15, 23, 42, 0.1) !important;
+    margin-bottom: 2.25rem !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
+}
+
+html body .keynote-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 14px 34px -14px rgba(0, 52, 89, 0.14) !important;
+}
+
+html body .keynote-card > .row {
+    align-items: stretch !important;
+}
+
+@media (min-width: 992px) {
+    html body .keynote-card .photo-col {
+        flex: 0 0 248px !important;
+        width: 248px !important;
+        max-width: 248px !important;
+        background: #fafcfe !important;
+        border-right: 1px solid #edf2f7 !important;
+        padding: 2.35rem 1.75rem !important;
+        align-items: flex-start !important;
+        min-height: 0 !important;
+    }
+
+    html body .keynote-card:has(.workshop-logo) .photo-col {
+        align-items: center !important;
+        min-height: 170px !important;
+    }
+
+    html body .keynote-card:has(.workshop-logo) .text-col {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+
+    html body .keynote-card .text-col {
+        flex: 1 1 0% !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 2.35rem 2.75rem !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    html body .keynote-card .photo-col {
+        background: #fafcfe !important;
+        border-right: none !important;
+        border-bottom: 1px solid #edf2f7 !important;
+        padding: 1.75rem 1.5rem !important;
+        align-items: center !important;
+        min-height: 0 !important;
+    }
+
+    html body .keynote-card .text-col {
+        padding: 1.75rem 1.6rem !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html body .keynote-card .text-col {
+        padding: 1.35rem 1.15rem !important;
+    }
+}
+
+html body .keynote-card .member-photo {
+    max-width: 192px !important;
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+html body .keynote-card .accent-line {
+    display: none !important;
+}
+
+html body .keynote-card h2.display-6,
+html body .keynote-card .member-name,
+html body .keynote-card .member-name.fw-bold {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(1.48rem, 2.15vw, 1.82rem) !important;
+    font-weight: 600 !important;
     line-height: 1.2 !important;
+    letter-spacing: -0.018em !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 0.25rem !important;
 }
 
-.hero-slider h1.fs-3,
-.hero-slider h1.h5 {
-    font-family: var(--font-heading) !important;
+html body .keynote-card .text-col > div > p,
+html body .keynote-card .text-col > p {
+    font-size: 0.96rem !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+    margin-bottom: 1rem !important;
 }
 
-.section-header {
-    font-family: var(--font-heading) !important;
-    font-size: 2rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.03em;
+html body .keynote-card .text-col > p.mb-0 {
+    margin-bottom: 0 !important;
 }
 
-/* Committee group title */
-.group-title {
-    font-family: var(--font-heading) !important;
-    font-size: 2.25rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.03em;
+html body .keynote-card .rounded-3 {
+    background-color: #f4f8fb !important;
+    border: 1px solid #e3edf5 !important;
+    border-radius: 8px !important;
+    padding: 0.72rem 1.05rem !important;
+    margin-bottom: 1.15rem !important;
 }
 
+html body .keynote-card h5 {
+    font-size: 0.97rem !important;
+    font-weight: 540 !important;
+    line-height: 1.45 !important;
+    color: var(--ink-body) !important;
+}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   COMMITTEE CARDS — CVIP 2025 STYLE
-   Small white cards, square photo that FITS fully, white bg space
-   ═══════════════════════════════════════════════════════════════════════ */
+html body .keynote-bio {
+    margin-bottom: 1.1rem !important;
+}
 
-/* Card — small, white, clean */
+html body .keynote-bio.border-bottom {
+    border-bottom: 1px solid #edf2f7 !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+html body .keynote-bio p {
+    font-size: 0.965rem !important;
+    font-weight: 400 !important;
+    line-height: 1.74 !important;
+    color: var(--ink-soft) !important;
+}
+
+html body .keynote-bio p strong {
+    color: var(--ink-head);
+    font-weight: 580 !important;
+}
+
+html body .keynote-card .border-top {
+    border-top: 1px solid #edf2f7 !important;
+    padding-top: 0.9rem !important;
+}
+
+html body .keynote-card .border-top a {
+    font-size: 0.92rem !important;
+    font-weight: 540 !important;
+}
+
+/* --- FOOTER --- */
+html body footer h3,
+html body footer h3.fw-bold {
+    font-size: 0.86rem !important;
+    font-weight: 560 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.35 !important;
+}
+
+html body footer nav,
+html body footer nav.fw-bold,
+html body footer nav a {
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+}
+
+html body footer p {
+    font-weight: 400 !important;
+}
+
+/* =========================================================================
+   COMMITTEE CARDS (SCOPED TO .member-card)
+   ========================================================================= */
 .member-card {
     background: #ffffff !important;
-    border-radius: 4px !important; /* Reduced rounding */
+    border-radius: 4px !important;
     border: 1px solid rgba(0, 0, 0, 0.06) !important;
     overflow: hidden;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: none !important; /* Flat design */
+    box-shadow: none !important;
     max-width: 230px !important;
     margin: 0 auto;
     text-align: center;
-    height: 100% !important; /* Force equal heights */
+    height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
 }
 
 .member-card:hover {
-    box-shadow: none !important; /* Flat design, no projection */
-    /* Remove translateY so it doesn't float up */
+    box-shadow: none !important;
 }
 
-/* Image Container — white bg with padding, image sits inside */
-.image-container {
+.member-card .image-container {
     position: relative;
     width: 100%;
     overflow: hidden;
@@ -141,33 +701,20 @@ p, li, span, div {
     justify-content: center;
     background: #ffffff !important;
     background-image: none !important;
-    padding: 32px 32px 16px 32px !important;
+    padding: 28px 28px 14px 28px !important;
     box-sizing: border-box;
     height: auto !important;
     aspect-ratio: auto !important;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   SCROLLING MARQUEE
-   Make it clean, modern, and readable
-   ═══════════════════════════════════════════════════════════════════════ */
-html body .marquee-content {
-    font-family: var(--font-heading) !important;
-    font-size: 0.9rem !important;
-    font-weight: 600 !important; /* Overrides chunky fw-bold (700+) */
-    letter-spacing: 0.08em !important; /* Wide, aesthetic spacing */
-    text-transform: uppercase !important;
-}
-
-/* Photo — square, fits entirely, no cropping */
-.member-photo {
+.member-card .member-photo {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 1 / 1 !important;
     object-fit: cover !important;
     object-position: top center !important;
     display: block !important;
-    border-radius: 2px !important; /* Reduced rounding */
+    border-radius: 2px !important;
     border: none !important;
     box-shadow: none !important;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -179,13 +726,11 @@ html body .marquee-content {
     transform: scale(1.03) !important;
 }
 
-/* Hide the dotted overlay inside cards */
-.image-container .dotted-overlay {
+.member-card .image-container .dotted-overlay {
     display: none !important;
 }
 
-/* View Profile Overlay — PRESERVED */
-.profile-overlay {
+.member-card .profile-overlay {
     position: absolute;
     inset: 0;
     display: flex;
@@ -207,10 +752,10 @@ html body .marquee-content {
     background: #ffffff;
     color: #00171F;
     padding: 6px 12px;
-    font-size: 8px;
-    font-weight: 700;
+    font-size: 9px;
+    font-weight: 560;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 0.08em;
     text-decoration: none;
     transform: translateY(12px);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
@@ -227,53 +772,43 @@ html body .marquee-content {
     color: #007EA7;
 }
 
-/* Card Body — compact */
-.card-body {
+.member-card .card-body {
     padding: 0.6rem 0.7rem 0.85rem !important;
-    flex-grow: 1 !important; /* Push card body to fill remaining vertical space */
+    flex-grow: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
 }
 
-/* Role Tag — hidden */
-.role-tag {
+.member-card .role-tag,
+.member-card .accent-line {
     display: none !important;
 }
 
-/* Name */
-.member-name {
+.member-card .member-name {
     font-family: var(--font-sans) !important;
-    font-size: 1.05rem !important;
-    font-weight: 700 !important;
-    color: #171717 !important;
+    font-size: 0.98rem !important;
+    font-weight: 580 !important;
+    color: var(--ink-body) !important;
     margin-bottom: 4px;
-    line-height: 1.25;
+    line-height: 1.3 !important;
+    letter-spacing: -0.01em !important;
 }
 
-/* Accent Line — hidden */
-.accent-line {
-    display: none !important;
-}
-
-/* Affiliation */
-.member-affil {
-    font-size: 0.85rem !important;
-    color: #555 !important; /* Slightly darker grey for readability */
-    font-weight: 400;
-    line-height: 1.35;
+.member-card .member-affil {
+    font-size: 0.83rem !important;
+    color: var(--ink-muted) !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
     margin-bottom: 0;
 }
-
-
-/* ─── RESPONSIVE ─────────────────────────────────────────────────────── */
 
 @media (max-width: 992px) {
     .member-card {
         max-width: 170px !important;
     }
 
-    .image-container {
+    .member-card .image-container {
         padding: 12px 12px 6px 12px !important;
     }
 }
@@ -283,30 +818,25 @@ html body .marquee-content {
         max-width: 150px !important;
     }
 
-    .image-container {
+    .member-card .image-container {
         padding: 10px 10px 5px 10px !important;
     }
 
-    .card-body {
+    .member-card .card-body {
         padding: 0.5rem 0.4rem 0.7rem !important;
     }
 
-    .member-name {
-        font-size: 0.7rem !important;
+    .member-card .member-name {
+        font-size: 0.78rem !important;
     }
 
-    .member-affil {
-        font-size: 0.6rem !important;
-    }
-
-    .role-tag {
-        font-size: 7px;
-        padding: 1px 5px;
+    .member-card .member-affil {
+        font-size: 0.68rem !important;
     }
 
     .view-profile-btn {
         padding: 5px 10px;
-        font-size: 7px;
+        font-size: 8px;
     }
 }
 
@@ -315,11 +845,11 @@ html body .marquee-content {
         max-width: 135px !important;
     }
 
-    .image-container {
+    .member-card .image-container {
         padding: 8px 8px 4px 8px !important;
     }
 
-    .member-affil {
+    .member-card .member-affil {
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
