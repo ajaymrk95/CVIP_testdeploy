@@ -523,10 +523,10 @@
             font-size: 0.95rem;
         }
 
-        /* 4-column Sponsor Grid (16 cells = 4 exact balanced rows filling the taller stage) */
+        /* 5-column Sponsor Grid (15 logos = 3 exact balanced rows) */
         #distinguishedShowcase .led-sponsor-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 0.8rem;
             align-items: center;
             padding: 0.25rem 0;
@@ -1716,6 +1716,9 @@
                             <span class="showcase-header-pill">Our Sponsors</span>
                         </div>
                         <div class="led-sponsor-grid">
+                            <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
+                                <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab">
+                            </a>
                             <a href="./sponsorship.html" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
                                 <img src="assets/images/capsnet.png" alt="CapsNetwork">
                             </a>
@@ -1757,9 +1760,6 @@
                             </a>
                             <a href="https://sangraha.nitc.ac.in/" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile text-decoration-none">
                                 <img src="assets/images/sangraha.png" alt="Sangraha CoEUPD - NITC">
-                            </a>
-                            <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer" class="showcase-sponsor-tile sponsor-wide text-decoration-none">
-                                <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab">
                             </a>
                         </div>
                     </div>
@@ -1921,26 +1921,19 @@
     <section class="sponsors-section" style="background-color: #eef2f5;">
         <div class="container">
 
-            <!-- Organizers: NITC, NTNU & Colourlab -->
+            <!-- Organizers: NITC & NTNU -->
             <div class="row justify-content-center g-4 mb-5 reveal-text">
-                <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex justify-content-center">
+                <div class="col-12 col-sm-6 col-md-5 col-lg-4 d-flex justify-content-center">
                     <div class="sponsor-card">
                         <a href="https://nitc.ac.in/" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
                             <img src="assets/images/nitc.png" alt="NITC">
                         </a>
                     </div>
                 </div>
-                <div class="col-12 col-sm-6 col-md-4 col-lg-4 d-flex justify-content-center">
+                <div class="col-12 col-sm-6 col-md-5 col-lg-4 d-flex justify-content-center">
                     <div class="sponsor-card">
                         <a href="https://www.ntnu.edu/" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
                             <img src="assets/images/NTNU_Brandmark" alt="NTNU">
-                        </a>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-8 col-md-4 col-lg-4 d-flex justify-content-center">
-                    <div class="sponsor-card">
-                        <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
-                            <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab">
                         </a>
                     </div>
                 </div>
@@ -1999,6 +1992,13 @@
                 </h3>
             </div>
             <div class="row justify-content-center g-4 mb-5 reveal-text">
+                <div class="col-6 col-md-4 col-lg-3 d-flex justify-content-center">
+                    <div class="sponsor-card">
+                        <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
+                            <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab">
+                        </a>
+                    </div>
+                </div>
                 <div class="col-6 col-md-4 col-lg-3 d-flex justify-content-center">
                     <div class="sponsor-card">
                         <a href="./sponsorship.html" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center w-100 h-100 text-decoration-none">
@@ -2164,39 +2164,29 @@
                                 <i class="fa-brands fa-linkedin-in"></i>
                             </a>
                         </div>
+
                     </div>
                 </div>
 
-                <div
-                    class="col-lg-4 d-flex flex-column align-items-center align-items-lg-end justify-content-center text-center text-lg-end">
-                    <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer"
-                        class="bg-white px-3 py-2 rounded-2 shadow-sm d-inline-block text-decoration-none mb-2"
-                        style="max-width: 340px; width: 100%;">
-                        <img src="assets/images/ColourLab_Banner.png" alt="NTNU Colourlab"
-                            style="width: 100%; height: auto; display: block; object-fit: contain;">
-                    </a>
-                    <a href="https://www.ntnu.edu/colourlab" target="_blank" rel="noopener noreferrer"
-                        class="text-white text-decoration-none opacity-75 hover-opacity-100 small fw-bold text-uppercase tracking-wide">
-                        The Norwegian Colour and Visual Computing Laboratory
-                    </a>
+                <div class="col-lg-4 d-flex justify-content-center justify-content-lg-end">
+                    <nav class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-4 fs-6 fw-bold">
+                        <a href="cfp.html"
+                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Call
+                            for Papers</a>
+                        <a href="registration.html"
+                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Registration</a>
+                        <a href="important-dates.html"
+                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Dates</a>
+                        <a href="mailto:cvip_2026@nitc.ac.in"
+                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Contact
+                            Email : cvip_2026@nitc.ac.in </a>
+
+                    </nav>
                 </div>
             </div>
 
-            <div class="mt-4 pt-4 border-top border-white border-opacity-10 d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
-                <nav class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-4 fs-6 fw-bold">
-                    <a href="cfp.html"
-                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Call
-                        for Papers</a>
-                    <a href="registration.html"
-                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Registration</a>
-                    <a href="important-dates.html"
-                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Dates</a>
-                    <a href="mailto:cvip_2026@nitc.ac.in"
-                        class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Contact
-                        Email : cvip_2026@nitc.ac.in</a>
-                </nav>
-
-                <p class="small text-uppercase tracking-widest opacity-50 mb-0 text-center text-lg-end">
+            <div class="mt-5 pt-4 border-top border-white border-opacity-10 text-center">
+                <p class="small text-uppercase tracking-widest opacity-50 mb-0">
                     &copy; 2026 <span class="text-info fw-bold">CVIP Conference</span>. All rights reserved.
                 </p>
             </div>
