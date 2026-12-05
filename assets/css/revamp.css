@@ -394,6 +394,28 @@ html body .display-3 {
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45) !important;
 }
 
+/* Remove decorative blue underline bars beneath hero titles and section headings */
+html body .page-hero .hero-line,
+html body .page-hero h1 + div[style*="height: 6px"],
+html body .page-hero h1 + div[style*="height:6px"],
+html body .page-hero h1 + div[style*="height: 5px"],
+html body .page-hero h1 + div[style*="height: 4px"],
+html body .hero-line,
+html body .accent-line,
+html body .group-title::after,
+html body .section-header::after,
+html body .display-5 > span.rounded-pill[style*="height: 6px"],
+html body .display-5 > span[style*="height: 6px"],
+html body h2 + div[style*="height: 6px"],
+html body h3 + div[style*="height: 6px"] {
+    display: none !important;
+    content: none !important;
+}
+
+html body .display-5.pb-4 {
+    padding-bottom: 0 !important;
+}
+
 /* --- SECTION HEADINGS --- */
 html body .display-5,
 html body .display-5.fw-bold,
@@ -525,7 +547,8 @@ html body .keynote-card > .row {
         background: #fafcfe !important;
         border-right: 1px solid #edf2f7 !important;
         padding: 2.35rem 1.75rem !important;
-        align-items: flex-start !important;
+        align-items: center !important;
+        justify-content: center !important;
         min-height: 0 !important;
     }
 
@@ -649,6 +672,78 @@ html body .keynote-card .border-top {
 html body .keynote-card .border-top a {
     font-size: 0.92rem !important;
     font-weight: 540 !important;
+}
+
+/* Dual-speaker tutorial sidebar (Infineon & MathWorks Tutorials) */
+html body .keynote-card .photo-col.dual-speaker-col {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1.15rem !important;
+}
+
+html body .keynote-card .tutorial-org-logo {
+    max-width: 185px !important;
+    max-height: 68px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+html body .keynote-card .dual-portraits-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.15rem !important;
+    width: 100% !important;
+}
+
+@media (max-width: 991.98px) {
+    html body .keynote-card .dual-portraits-wrap {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 1.25rem !important;
+    }
+}
+
+html body .keynote-card .dual-portrait-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+}
+
+html body .keynote-card .dual-portrait-frame {
+    width: 164px !important;
+    aspect-ratio: 3 / 4 !important;
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+html body .keynote-card .dual-portrait-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    display: block !important;
+}
+
+html body .keynote-card .dual-portrait-frame img.crop-frame-border {
+    transform: scale(1.15) !important;
+    transform-origin: center 48% !important;
+}
+
+html body .keynote-card .dual-portrait-caption {
+    font-size: 0.82rem !important;
+    font-weight: 560 !important;
+    color: var(--ink-head) !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
 }
 
 /* --- FOOTER --- */
