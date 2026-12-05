@@ -11,9 +11,8 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="assets/css/zoom-fix.css">
-    <link rel="stylesheet" href="assets/css/revamp.css">
-    <style>
+
+<style>
         /* --- BRAND IDENTITY CONFIGURATION --- */
         :root {
             --brand-blue: #003459;
@@ -510,138 +509,141 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assets/css/cvip-editorial.css">
 </head>
 
 <body>
 
-    <nav class="navbar navbar-expand-xl fixed-top shadow-sm">
-        <div class="container-fluid px-lg-5">
-            <div class="d-flex align-items-center gap-3 gap-md-4">
-                <div class="d-flex align-items-center gap-2">
-                    <img src="assets/images/nitc.png" alt="NITC" height="60" class="brightness-0">
-                    <img src="assets/images/ntnu.svg" alt="NTNU" height="55">
+    <!-- STICKY MINIMALIST HEADER -->
+    <header class="site-nav">
+        <div class="wrap nav-inner">
+            <div class="brand">
+                <div class="brand-logos">
+                    <a href="https://nitc.ac.in/" target="_blank" rel="noopener noreferrer" title="National Institute of Technology Calicut">
+                        <img src="assets/images/nitc.png" alt="NIT Calicut" class="logo-nitc">
+                    </a>
+                    <a href="https://www.ntnu.edu/" target="_blank" rel="noopener noreferrer" title="Norwegian University of Science and Technology (NTNU)">
+                        <img src="assets/images/ntnu.svg" alt="NTNU Norway" class="logo-ntnu">
+                    </a>
                 </div>
-                <div class="vr d-none d-md-block mx-2" style="height: 48px; color: var(--slate-200); opacity: 1;"></div>
-                <a class="logo-text font-inter text-decoration-none" href="index.html"
-                    style="color: var(--brand-blue); font-size: 2rem; font-weight: 800;">CVIP 2026</a>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <a href="index.html" class="brand-name">CVIP 2026</a>
             </div>
-
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto align-items-center text-center">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <!-- <li class="nav-item"><a class="nav-link " href="about.html">About</a></li> -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="keynoteDrop" role="button"
-                            data-bs-toggle="dropdown">Keynotes & Tutorials</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="keynotes.html">Keynotes</a></li>
-                            <li><a class="dropdown-item" href="tutorials.html">Tutorials</a></li>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li class="nav-item"><a class="nav-link-ed" href="index.html">Home</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-ed" href="keynotes.html">Keynotes &amp; Tutorials <span class="nav-caret" aria-hidden="true"></span></a>
+                        <ul class="dropdown-panel">
+                            <li><a href="keynotes.html">Keynotes</a></li>
+                            <li><a href="tutorials.html">Tutorials</a></li>
                         </ul>
                     </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="commDrop" role="button"
-                            data-bs-toggle="dropdown">Committee</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="committee.html">Organizing Committee</a></li>
-                            <li><a class="dropdown-item" href="steering-committee.html">Steering Committee</a></li>
-                            <li><a class="dropdown-item" href="advisory.html">International Advisory Committee</a></li>
-                            <li><a class="dropdown-item" href="national-advisory.html">National Advisory Committee</a>
-                            </li>
-                            <li><a class="dropdown-item" href="area-chairs.html">Area Chairs</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-ed" href="committee.html">Committee <span class="nav-caret" aria-hidden="true"></span></a>
+                        <ul class="dropdown-panel">
+                            <li><a href="committee.html">Organizing Committee</a></li>
+                            <li><a href="steering-committee.html">Steering Committee</a></li>
+                            <li><a href="advisory.html">International Advisory Committee</a></li>
+                            <li><a href="national-advisory.html">National Advisory Committee</a></li>
+                            <li><a href="area-chairs.html">Area Chairs</a></li>
                         </ul>
                     </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link nav-active dropdown-toggle" href="#" id="cfpDrop" role="button"
-                            data-bs-toggle="dropdown">Submissions</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="cfp.html">Topics & Tracks</a></li>
-                            <li><a class="dropdown-item" href="author-guidelines.html">Author Guidelines</a></li>
-                            <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
-                            <li><a class="dropdown-item"
-                                    href="https://docs.google.com/forms/d/e/1FAIpQLSdqojPoT-AQWQFLswwtOcFY9wKVv9l2XtiwMitJC2wQxZD72Q/viewform"
-                                    target="_blank">Call for Reviews</a></li>
-                            <li><a class="dropdown-item" href="camera-ready-submissions.html">Camera-Ready
-                                    Submissions</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-ed active" href="cfp.html">Submissions <span class="nav-caret" aria-hidden="true"></span></a>
+                        <ul class="dropdown-panel">
+                            <li><a href="cfp.html">Topics &amp; Tracks</a></li>
+                            <li><a href="author-guidelines.html">Author Guidelines</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdqojPoT-AQWQFLswwtOcFY9wKVv9l2XtiwMitJC2wQxZD72Q/viewform" target="_blank" rel="noopener noreferrer">Call for Reviews</a></li>
+                            <li><a href="camera-ready-submissions.html">Camera-Ready Submissions</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="important-dates.html">Dates</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="programDrop" role="button"
-                            data-bs-toggle="dropdown">Program</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="program.html">Conference Program</a></li>
-                            <li><a class="dropdown-item" href="presentation-guidelines.html">Paper Presentation Guidelines</a></li>
-                            <li><a class="dropdown-item" href="https://forms.gle/PgnrY8wF1Z3R8qDz7" target="_blank">CVIP 2027 Bidding</a></li>
+                    <li class="nav-item"><a class="nav-link-ed" href="important-dates.html">Dates</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-ed" href="program.html">Program <span class="nav-caret" aria-hidden="true"></span></a>
+                        <ul class="dropdown-panel">
+                            <li><a href="program.html">Conference Program</a></li>
+                            <li><a href="presentation-guidelines.html">Paper Presentation Guidelines</a></li>
+                            <li><a href="https://forms.gle/PgnrY8wF1Z3R8qDz7" target="_blank" rel="noopener noreferrer">CVIP 2027 Bidding</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="sponsors.html">Sponsors</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="venueDrop" role="button"
-                            data-bs-toggle="dropdown">Venue</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="venue.html">Venue</a></li>
-                            <li><a class="dropdown-item" href="nearby-attractions.html">Nearby Attractions</a></li>
-                            <li><a class="dropdown-item" href="accommodation.html">Accommodation</a></li>
+                    <li class="nav-item"><a class="nav-link-ed" href="sponsors.html">Sponsors</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-ed" href="venue.html">Venue <span class="nav-caret" aria-hidden="true"></span></a>
+                        <ul class="dropdown-panel align-right">
+                            <li><a href="venue.html">Venue</a></li>
+                            <li><a href="nearby-attractions.html">Nearby Attractions</a></li>
+                            <li><a href="accommodation.html">Accommodation</a></li>
                         </ul>
                     </li>
-
-                    <li class="nav-item"><a class="nav-link" href="registration.html">Registration</a></li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="archDrop" role="button"
-                            data-bs-toggle="dropdown">Archive</a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="https://link.springer.com/conference/cvip">Past
-                                    Proceedings (Springer)</a></li>
-                            <li><a class="dropdown-item" href="https://iitrpr.ac.in/cvip2025">CVIP 2025 (IIT Ropar)</a>
-                            </li>
-                            <li><a class="dropdown-item" href="https://cvip2024.iiitdm.ac.in/">CVIP 2024 (IIITDM)</a>
-                            </li>
-                            <li><a class="dropdown-item" href="https://iitjammu.ac.in/cvip2023/">CVIP 2023 (IIT
-                                    Jammu)</a></li>
-                            <li><a class="dropdown-item" href="https://vnit.ac.in/cvip2022/index.php">CVIP 2022
-                                    (VNIT)</a></li>
+                    <li class="nav-item"><a class="nav-link-ed" href="registration.html">Registration</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-ed" href="https://link.springer.com/conference/cvip" target="_blank" rel="noopener noreferrer">Archive <span class="nav-caret" aria-hidden="true"></span></a>
+                        <ul class="dropdown-panel align-right">
+                            <li><a href="https://link.springer.com/conference/cvip" target="_blank" rel="noopener noreferrer">Past Proceedings (Springer)</a></li>
+                            <li><a href="https://iitrpr.ac.in/cvip2025" target="_blank" rel="noopener noreferrer">CVIP 2025 (IIT Ropar)</a></li>
+                            <li><a href="https://cvip2024.iiitdm.ac.in/" target="_blank" rel="noopener noreferrer">CVIP 2024 (IIITDM)</a></li>
+                            <li><a href="https://iitjammu.ac.in/cvip2023/" target="_blank" rel="noopener noreferrer">CVIP 2023 (IIT Jammu)</a></li>
+                            <li><a href="https://vnit.ac.in/cvip2022/index.php" target="_blank" rel="noopener noreferrer">CVIP 2022 (VNIT)</a></li>
                         </ul>
                     </li>
                 </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="7" x2="21" y2="7"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="17" x2="21" y2="17"></line>
+                    </svg>
+                </button>
             </div>
         </div>
-    </nav>
 
-    <div style="padding-top: 96px;"></div>
-
-    <div class="page-hero"
-        style="position: relative; height: 85vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #00171F;">
-
-        <div style="position: absolute; inset: 0; 
-                    background-image: url('assets/images/slide4.jpg'); 
-                    background-size: cover; 
-                    background-position: center; 
-                    opacity: 0.5; /* Increased opacity to 50% so you can see it better */
-                    z-index: 1;">
+        <div class="mobile-drawer" id="mobileDrawer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="keynotes.html">Keynotes</a></li>
+                <li><a href="tutorials.html">Tutorials &amp; Workshops</a></li>
+                <li><a href="program.html">Conference Program</a></li>
+                <li><a href="presentation-guidelines.html">Paper Presentation Guidelines</a></li>
+                <li><a href="important-dates.html">Important Dates</a></li>
+                <li class="mobile-group-label">Committee &amp; Submissions</li>
+                <li><a href="committee.html">Organizing Committee</a></li>
+                <li><a href="steering-committee.html">Steering Committee</a></li>
+                <li><a href="advisory.html">International Advisory</a></li>
+                <li><a href="national-advisory.html">National Advisory</a></li>
+                <li><a href="area-chairs.html">Area Chairs</a></li>
+                <li><a href="cfp.html">Topics &amp; Tracks</a></li>
+                <li><a href="author-guidelines.html">Author Guidelines</a></li>
+                <li><a href="camera-ready-submissions.html">Camera-Ready Submissions</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="mobile-group-label">Sponsors &amp; Venue</li>
+                <li><a href="sponsors.html">Sponsors</a></li>
+                <li><a href="venue.html">Venue &amp; Travel</a></li>
+                <li><a href="nearby-attractions.html">Nearby Attractions</a></li>
+                <li><a href="accommodation.html">Accommodation</a></li>
+                <li style="margin-top: 12px;">
+                    <a href="registration.html" class="ed-btn ed-btn-primary" style="width: 100%; color: #ffffff;">Register for CVIP 2026</a>
+                </li>
+            </ul>
         </div>
+    </header>
 
-        <div style="position: absolute; inset: 0; 
-                    background: linear-gradient(rgba(0,23,31,0.4), rgba(0,23,31,0.8)); 
-                    z-index: 2;">
+    <!-- EDITORIAL SUBPAGE HERO -->
+    <section class="subpage-hero">
+        <div class="hero-bg-slider" aria-hidden="true">
+            <div class="hero-bg-slide active" style="background-image: url('assets/images/slide1.jpg');"></div>
         </div>
+        <div class="hero-bg-veil" aria-hidden="true"></div>
+        <div class="wrap">
+            <p class="hero-eyebrow">CVIP 2026 &middot; Submissions</p>
+            <h1>Call for Papers</h1>
+        </div>
+    </section>
 
-        <div class="container position-relative text-center" style="z-index: 3;">
-            <h1 class="reveal-text font-montserrat"
-                style="font-size: 3.5rem; font-weight: 900; color: white; letter-spacing: -0.023em; text-shadow: 0 4px 20px rgba(0,0,0,0.8);">
-                Call for Papers
-            </h1>
-            <div class="reveal-text"
-                style="height: 6px; width: 100px; background-color:var(--brand-accent); margin: 1.5rem auto 0; border-radius: 50px;">
-            </div>
-        </div>
-    </div>
 
 
     <section class="section-padding bg-white">
@@ -834,84 +836,41 @@
         </div>
     </section>
 
-    <footer class="position-relative overflow-hidden">
-        <div class="dotted-overlay"></div>
-        <div class="container position-relative z-1">
-            <div class="row g-4 g-lg-5 align-items-center justify-content-center">
-
-                <div
-                    class="col-lg-4 d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-lg-start gap-4 text-center text-sm-start">
-                    <div class="bg-white p-2 rounded-2 shadow-sm shrink-0">
-                        <img src="assets/images/nitc.png" height="50" alt="NITC Logo">
+        <!-- CLEAN FOOTER -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-org">
+                    <div class="footer-logo-box">
+                        <img src="assets/images/nitc.png" alt="NIT Calicut">
                     </div>
-
                     <div>
-                        <h3 class="fw-bold mb-2 small text-uppercase tracking-wide">National Institute of Technology
-                            Calicut</h3>
-                        <div class="d-flex gap-3 fs-5 justify-content-center justify-content-sm-start">
-                            <a href="https://www.instagram.com/nitcofficial" target="_blank"
-                                class="text-white opacity-75 hover-opacity-100">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                            <a href="https://www.facebook.com/NIT.Calicut.Kerala/" target="_blank"
-                                class="text-white opacity-75 hover-opacity-100">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/school/national-institute-of-technology-calicut/"
-                                target="_blank" class="text-white opacity-75 hover-opacity-100">
-                                <i class="fa-brands fa-linkedin-in"></i>
-                            </a>
-                        </div>
+                        <h4>National Institute of Technology Calicut</h4>
+                        <p>Kozhikode, Kerala, India</p>
                     </div>
                 </div>
 
-                <div
-                    class="col-lg-4 d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-lg-start gap-4 text-center text-sm-start">
-                    <div class="bg-white p-2 rounded-2 shadow-sm shrink-0">
-                        <img src="assets/images/ntnu.svg" height="40" alt="NTNU Logo">
+                <div class="footer-org">
+                    <div class="footer-logo-box">
+                        <img src="assets/images/ntnu.svg" alt="NTNU Norway">
                     </div>
                     <div>
-                        <h3 class="fw-bold mb-2 small text-uppercase tracking-wide">Norwegian University of Science and
-                            Technology</h3>
-                        <div class="d-flex gap-3 fs-5 justify-content-center justify-content-sm-start">
-                            <a href="https://www.instagram.com/ntnu/" target="_blank"
-                                class="text-white opacity-75 hover-opacity-100">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                            <a href="https://www.facebook.com/ntnu.no/" target="_blank"
-                                class="text-white opacity-75 hover-opacity-100">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/school/ntnu/" target="_blank"
-                                class="text-white opacity-75 hover-opacity-100">
-                                <i class="fa-brands fa-linkedin-in"></i>
-                            </a>
-                        </div>
-
+                        <h4>Norwegian University of Science and Technology</h4>
+                        <p>NTNU, Norway</p>
                     </div>
                 </div>
 
-                <div class="col-lg-4 d-flex justify-content-center justify-content-lg-end">
-                    <nav class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-4 fs-6 fw-bold">
-                        <a href="cfp.html"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Call
-                            for Papers</a>
-                        <a href="registration.html"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Registration</a>
-                        <a href="important-dates.html"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Dates</a>
-                        <a href="mailto:cvip_2026@nitc.ac.in"
-                            class="text-white text-decoration-none border-bottom border-transparent hover-border-white pb-1">Contact
-                            Email : cvip_2026@nitc.ac.in </a>
-
-                    </nav>
+                <div class="footer-links">
+                    <a href="cfp.html">Call for Papers</a>
+                    <a href="registration.html">Registration</a>
+                    <a href="important-dates.html">Dates</a>
+                    <a href="mailto:cvip_2026@nitc.ac.in">cvip_2026@nitc.ac.in</a>
                 </div>
             </div>
 
-            <div class="mt-5 pt-4 border-top border-white border-opacity-10 text-center">
-                <p class="small text-uppercase tracking-widest opacity-50 mb-0">
-                    &copy; 2026 <span class="text-info fw-bold">CVIP Conference</span>. All rights reserved.
-                </p>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CVIP Conference. All rights reserved.</span>
+                <span>11th International Conference on Computer Vision &amp; Image Processing</span>
             </div>
         </div>
     </footer>
@@ -924,6 +883,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal-text').forEach(el => observer.observe(el));
     </script>
+    <script src="assets/js/cvip-editorial.js"></script>
 </body>
 
 </html>
